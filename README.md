@@ -7,18 +7,19 @@ Plain HTML, CSS and JavaScript, built by one Node script with no dependencies. H
 - Pages: `content/hi/*.md` and `content/en/*.md`. A page needs both languages.
 - Home page: `content/home.mjs`. Menus, phone, Instagram and the list of reels: `content/site.mjs`.
 - In a page, `+ item` lists samagri, `> name | mantra | use` makes a mantra card, and `1.` lists become the vidhi timeline.
-- Drawings: `art.mjs`. After changing them or the icon, run `node scripts/images.cjs` for the share images.
+- Pictures: `scenes.mjs` paints the large scenes and round medallions, which the build writes to `assets/art/`. `art.mjs` has the
+  small line icons. After changing a picture or the site icon, run `node scripts/images.cjs` for the share images.
 - The twelve Kaal Sarp types: `content/types.json`.
-- Colours and layout: `assets/site.css`, in the Temple Line Art style of mangalpujari.com.
+- Colours and layout: `assets/site.css`, in the maroon and white style of mangalpujari.com.
 
 ## Build
 - `node build.mjs` writes `dist/`. `node build.mjs --preview` writes `preview/` with relative links.
 - `node test/check.mjs` checks links, titles, structured data, that no price appears, and the kundli maths.
 
 ## Hosting
-This branch of `jayesh212/mangalnath` holds only this site. Netlify builds it from here (`netlify.toml`) and serves
-mangalkalsarpdosh.com. The same repository's `site` and `gh-pages` branches are mangalpujari.com on GitHub Pages: never
-merge this branch into them or publish this site there.
+GitHub Pages, from this site's own public repository: pushing to `main` builds, checks and publishes to its `gh-pages`
+branch. One repository can serve only one custom domain, and `jayesh212/mangalnath` already serves mangalpujari.com, so
+never publish this site to that repository's `gh-pages` and never merge this branch into its `site` branch.
 
 ## The kundli checker
 `assets/dosh.js` does the maths with [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT): Lahiri ayanamsa,

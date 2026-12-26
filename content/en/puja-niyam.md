@@ -6,7 +6,7 @@ sub: What to wear, eat and bring
 crumb: Puja rules
 theme: both
 icon: list
-art: havan
+art: kalash
 wa: Pranam Panditji, I have a question about the rules for the puja.
 lead: The rules are simple and not meant to frighten anyone. These are the ones most pandits give. If your puja needs something different, follow what Panditji says.
 ---

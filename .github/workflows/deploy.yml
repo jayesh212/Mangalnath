@@ -1,0 +1,27 @@
+name: Build and deploy mangalkalsarpdosh.com
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    # mangalpujari.com is served from the gh-pages branch of the mangalnath repository: never publish there.
+    if: github.event.repository.name != 'mangalnath' && github.event.repository.name != 'Mangalnath'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.mjs
+      - run: node test/check.mjs
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true

@@ -6,7 +6,7 @@ sub: A rite before marriage for a strong manglik yog
 crumb: Kumbh and Ark Vivah
 theme: mangal
 icon: kumbh
-art: havan
+art: kalash
 service: Kumbh Vivah and Ark Vivah
 wa: Pranam Panditji, I want to ask about Kumbh Vivah / Ark Vivah.
 lead: A symbolic rite before the real wedding. A bride is married to a clay pot (kumbh) or an image of Lord Vishnu, and a groom to the ark plant. Not every manglik is advised to do it.

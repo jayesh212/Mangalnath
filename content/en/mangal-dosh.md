@@ -7,7 +7,7 @@ theme: mangal
 wa: Pranam Panditji, I want to ask about Mangal Dosh in my kundli.
 lead: Mangal Dosh, also called Manglik Dosh, forms when Mars is in the 1st, 4th, 7th, 8th or 12th house of a birth chart. It is very common. Not every manglik chart needs a puja, because in many charts other placements weaken it.
 icon: mangal
-art: temple
+art: sky
 sub: Houses, cancellations and remedies
 ---
 {{chart:mangal}}

@@ -7,7 +7,7 @@ theme: both
 wa: Pranam Panditji, I want to know a good date for my puja.
 lead: For Mangal shanti, the special days are those when a Tuesday meets a particular tithi. For Kaal Sarp shanti, Nag Panchami and Amavasya are the main ones. These dates are worked out from sunrise and moonrise in Ujjain.
 icon: days
-art: ghat
+art: sky
 sub: Auspicious days for both pujas
 ---
 {{dates}}

@@ -35,6 +35,7 @@
       const dx = pts[i + 1][0] - pts[i - 1][0], dy = pts[i + 1][1] - pts[i - 1][1], l = Math.hypot(dx, dy) || 1, w = (20 * (1 - i / n) + 3) / 2 - 1;
       s += `<line class="sc" x1="${(pts[i][0] - (dy / l) * w).toFixed(1)}" y1="${(pts[i][1] + (dx / l) * w).toFixed(1)}" x2="${(pts[i][0] + (dy / l) * w).toFixed(1)}" y2="${(pts[i][1] - (dx / l) * w).toFixed(1)}"/>`;
     }
+    s += `<path class="bl" fill="none" stroke-linecap="round" d="M${pts.slice(4, n - 8).map((q) => q.map((v) => v.toFixed(1)).join(" ")).join("L")}"/>`;
     // Hood, eyes and tongue, turned to face away from the body.
     const [hx, hy] = pts[0], turn = (Math.atan2(hy - pts[2][1], hx - pts[2][0]) * 180) / Math.PI;
     s += `<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${turn.toFixed(1)})"><path class="to" d="M44 0h11m0 0 7-5m-7 5 7 5"/><path class="hd" d="M-14-12C0-30 28-24 45-5q3 5 0 10C28 24 0 30-14 12Z"/><circle class="ey" cx="32" cy="-7.5" r="3.2"/><circle class="ey" cx="32" cy="7.5" r="3.2"/></g>`;
@@ -58,7 +59,8 @@
         s += `<text class="g" x="${MID[h - 1][0]}" y="${(MID[h - 1][1] + 7 + (i - (rows.length - 1) / 2) * step).toFixed(1)}">${r.map((x) => `<tspan class="${/^(मं|Ma)$/.test(x) ? "ma" : /^(रा|के|Ra|Ke)$/.test(x) ? "rk" : ""}">${x}</tspan>`).join(" ")}</text>`;
       });
     }
-    return `<svg class="kundli" viewBox="-6 -6 412 412" ${o.label ? `role="img" aria-label="${o.label}"` : 'aria-hidden="true"'}>${s}</svg>`;
+    if (!o.rahu) s = `<path class="fr" d="M-8-8H408V408H-8Z"/><path class="fr2" d="M-12-12H412V412H-12Z"/>` + s;
+    return `<svg class="kundli" viewBox="-14 -14 428 428" ${o.label ? `role="img" aria-label="${o.label}"` : 'aria-hidden="true"'}>${s}</svg>`;
   }
   const api = { draw };
   if (typeof module === "object" && module.exports) module.exports = api;

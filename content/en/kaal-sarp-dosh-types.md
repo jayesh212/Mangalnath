@@ -7,7 +7,7 @@ theme: kaalsarp
 wa: Pranam Panditji, I want to know which type of Kaal Sarp Dosh I have.
 lead: The type depends on which house Rahu is in, counted from the lagna. Ketu is always in the seventh house from Rahu. Most of the names come from the serpents of the Puranas.
 icon: naag
-art: naag
+art: sky
 sub: From Anant to Sheshnag
 ---
 {{types}}

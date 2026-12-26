@@ -6,12 +6,12 @@ const T = {
   en: { home: ["Mangal Dosh and Kaal Sarp Dosh", "Free kundli check and puja in Ujjain"], mangal: ["Mangal Dosh", "Check, cancellation and puja at Mangalnath"], kaalsarp: ["Kaal Sarp Dosh", "Check, twelve types and puja in Ujjain"], n: "Pandit Omprakash Ji Bharadwaj" },
 };
 (async () => {
-  const art = await import("../art.mjs");
+  const { scenes } = await import("../scenes.mjs");
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } }), tmp = path.join(dir, "_t.html");
-  const shot = async (html, file, w, h) => { await p.setViewportSize({ width: w, height: h }); fs.writeFileSync(tmp, `<meta charset=utf-8><link rel=stylesheet href="${css}"><style>*{animation:none!important}.temple-art .draw{stroke-dashoffset:0!important}</style>${html}`); await p.goto("file://" + tmp); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(dir, file), omitBackground: true }); };
+  const shot = async (html, file, w, h) => { await p.setViewportSize({ width: w, height: h }); fs.writeFileSync(tmp, `<meta charset=utf-8><link rel=stylesheet href="${css}">${html}`); await p.goto("file://" + tmp); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(dir, file), omitBackground: true }); };
   for (const l of ["hi", "en"]) for (const k of ["home", "mangal", "kaalsarp"]) {
-    const pic = { home: art.temple, mangal: art.bhat, kaalsarp: art.naag }[k]("");
-    await shot(`<div lang="${l}" style="width:1200px;height:630px;background:#FFFDFB;border-bottom:18px solid #7A1424;display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;padding:0 72px"><div><h1 style="font-size:76px;line-height:1.2;margin:0">${T[l][k][0]}</h1><p style="font-size:33px;line-height:1.4;margin:24px 0 38px;color:#5F4F50">${T[l][k][1]}</p><p style="font-size:29px;font-weight:600;margin:0;color:#7A1424">${T[l].n}<br>+91 99811 59011</p></div>${pic}</div>`, `og-${l}-${k}.png`, 1200, 630);
+    const pic = scenes[{ home: "temple", mangal: "bhat", kaalsarp: "naag" }[k]][0]().replace(/width="\d+" height="\d+"/, 'style="width:100%;height:auto"');
+    await shot(`<div lang="${l}" style="width:1200px;height:630px;background:#FFFDFB;border-bottom:18px solid #7A1424;display:grid;grid-template-columns:1fr 510px;gap:34px;align-items:center;padding:0 40px 0 68px"><div><h1 style="font-size:72px;line-height:1.2;margin:0">${T[l][k][0]}</h1><p style="font-size:33px;line-height:1.4;margin:24px 0 38px;color:#5F4F50">${T[l][k][1]}</p><p style="font-size:29px;font-weight:600;margin:0;color:#7A1424">${T[l].n}<br>+91 99811 59011</p></div>${pic}</div>`, `og-${l}-${k}.png`, 1200, 630);
   }
   const svg = fs.readFileSync(path.join(dir, "favicon.svg"), "utf8");
   for (const n of [96, 180, 192, 512]) await shot(`<style>body{padding:0;background:none}</style><div style="width:${n}px;height:${n}px;line-height:0">${svg.replace("<svg ", `<svg width="${n}" height="${n}" `)}</div>`, `icon-${n}.png`, n, n);
