@@ -6,6 +6,9 @@ crumb: Manglik marriage
 theme: mangal
 wa: Pranam Panditji, I want two kundlis matched for marriage. One side is manglik.
 lead: Yes, a manglik can marry a non-manglik. First check whether the dosh is really strong or already reduced by cancellation. If needed, a Mangal shanti is done before the wedding.
+icon: match
+art: havan
+sub: Who can marry whom, and when
 ---
 ## Four situations and the usual answer
 

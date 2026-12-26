@@ -25,12 +25,16 @@
     const houses = Array.from({ length: 7 }, (_, i) => ((from - 1 + dir * i + 120) % 12) + 1);
     const pts = curve(houses, 9);
     const n = pts.length;
+    const at = (i, j) => pts[i][j].toFixed(1);
     let s = "";
-    for (let i = n - 2; i >= 0; i--) {
-      const w = i < 3 ? 25 - i : 22 * (1 - i / n) + 3;
-      s += `<line class="sn" style="--i:${i}" x1="${pts[i][0].toFixed(1)}" y1="${pts[i][1].toFixed(1)}" x2="${pts[i + 1][0].toFixed(1)}" y2="${pts[i + 1][1].toFixed(1)}" stroke-width="${w.toFixed(1)}"/>`;
+    // The same body twice: a wider ink line first, then the pale fill, which leaves an outline.
+    for (const [cls, extra] of [["sn", 3], ["sf", 0]])
+      for (let i = n - 2; i >= 0; i--) s += `<line class="${cls}" x1="${at(i, 0)}" y1="${at(i, 1)}" x2="${at(i + 1, 0)}" y2="${at(i + 1, 1)}" stroke-width="${(i < 3 ? 23 - i : 20 * (1 - i / n) + 3) + extra}"/>`.replace(/stroke-width="([\d.]+)"/, (_, w) => `stroke-width="${(+w).toFixed(1)}"`);
+    // Belly bands across the body.
+    for (let i = 4; i < n - 6; i += 2) {
+      const dx = pts[i + 1][0] - pts[i - 1][0], dy = pts[i + 1][1] - pts[i - 1][1], l = Math.hypot(dx, dy) || 1, w = (20 * (1 - i / n) + 3) / 2 - 1;
+      s += `<line class="sc" x1="${(pts[i][0] - (dy / l) * w).toFixed(1)}" y1="${(pts[i][1] + (dx / l) * w).toFixed(1)}" x2="${(pts[i][0] + (dy / l) * w).toFixed(1)}" y2="${(pts[i][1] - (dx / l) * w).toFixed(1)}"/>`;
     }
-    for (let i = 5; i < n - 8; i += 3) s += `<circle class="sc" style="--i:${i}" cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="${(5 * (1 - i / n) + 1).toFixed(1)}"/>`;
     // Hood, eyes and tongue, turned to face away from the body.
     const [hx, hy] = pts[0], turn = (Math.atan2(hy - pts[2][1], hx - pts[2][0]) * 180) / Math.PI;
     s += `<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${turn.toFixed(1)})"><path class="to" d="M44 0h11m0 0 7-5m-7 5 7 5"/><path class="hd" d="M-14-12C0-30 28-24 45-5q3 5 0 10C28 24 0 30-14 12Z"/><circle class="ey" cx="32" cy="-7.5" r="3.2"/><circle class="ey" cx="32" cy="7.5" r="3.2"/></g>`;
@@ -54,7 +58,7 @@
         s += `<text class="g" x="${MID[h - 1][0]}" y="${(MID[h - 1][1] + 7 + (i - (rows.length - 1) / 2) * step).toFixed(1)}">${r.map((x) => `<tspan class="${/^(मं|Ma)$/.test(x) ? "ma" : /^(रा|के|Ra|Ke)$/.test(x) ? "rk" : ""}">${x}</tspan>`).join(" ")}</text>`;
       });
     }
-    return `<svg class="kundli" viewBox="-6 -6 412 412" role="img" aria-label="${o.label}">${s}</svg>`;
+    return `<svg class="kundli" viewBox="-6 -6 412 412" ${o.label ? `role="img" aria-label="${o.label}"` : 'aria-hidden="true"'}>${s}</svg>`;
   }
   const api = { draw };
   if (typeof module === "object" && module.exports) module.exports = api;

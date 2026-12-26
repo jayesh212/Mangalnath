@@ -7,6 +7,7 @@ theme: mangal
 tool: mangal
 wa: Pranam Panditji, I want my kundli checked for Mangal Dosh.
 lead: Enter the birth details to see which house Mars is in, whether the dosh comes from the lagna or only from the Moon or Venus, and whether it is cancelled. For a marriage, check both charts one after the other.
+icon: kundli
 ---
 {{checker:mangal}}
 

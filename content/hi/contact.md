@@ -6,6 +6,9 @@ crumb: संपर्क
 theme: both
 wa: प्रणाम पंडित जी, मुझे पूजा के बारे में पूछना है।
 lead: सबसे आसान तरीका WhatsApp है। फ़ॉर्म भरें, आपका संदेश तैयार होकर WhatsApp में खुल जाएगा। भेजने का बटन आप ही दबाएँगे।
+icon: road
+art: ghat
+sub: WhatsApp, फ़ोन और Instagram
 ---
 {{booking}}
 

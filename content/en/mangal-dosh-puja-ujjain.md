@@ -1,13 +1,16 @@
 ---
 title: Mangal Dosh Puja in Ujjain at Mangalnath: Vidhi, Time, Booking
 desc: Mangal Dosh Nivaran and Bhat Puja at Mangalnath Temple, Ujjain. Who needs it, the steps, how long it takes and what to bring. Ask Panditji on WhatsApp.
-h1: Mangal Dosh Nivaran Puja at Mangalnath, Ujjain
+h1: Mangal Dosh Nivaran Puja
+sub: Mangalnath Temple, Ujjain
 crumb: Mangal Dosh Puja
 theme: mangal
 service: Mangal Dosh Nivaran Puja
 wa: Pranam Panditji, I want to book a Mangal Dosh Puja at Mangalnath, Ujjain. Please tell me the date and dakshina.
 lead: Mangalnath is honoured as the birthplace of Mars, so people come here from across India for Mangal shanti. Pandit Omprakash Ji Bharadwaj reads your kundli first and then performs the puja in your name and gotra.
 facts: Duration | About 2 to 3 hours ;; Best day | Tuesday ;; Samagri | Arranged by Panditji ;; Place | Mangalnath Temple, Ujjain
+icon: mangal
+art: bhat
 ---
 ## Who should do this puja
 
@@ -24,20 +27,66 @@ The Matsya Purana tells how Mangal was born from a drop of Lord Shiva's sweat du
 
 ## The puja, step by step
 
-1. **Sankalp** with your name, gotra and purpose.
-2. **Ganesh-Gauri and Navgraha puja** so the puja goes smoothly.
-3. **Mangal puja** with red flowers, red cloth and masoor.
-4. **Bhat Puja:** the Shivling is covered with cooked rice (bhat). Rice is considered cooling, so this stands for calming a fiery Mars.
-5. **Jaap and havan:** jaap of Mangal mantras, havan, purnahuti and aarti.
+1. **Reading the kundli:** the house and sign of Mars, and any cancellation, are checked first.
+2. **Sankalp** with your name, gotra and purpose.
+3. **Ganesh-Gauri, kalash and Navgraha puja** so the puja goes smoothly.
+4. **Mangal puja** with the Mangal yantra, red flowers, red cloth and masoor.
+5. **Abhishek and Bhat Puja:** panchamrit abhishek, then the Shivling is dressed in cooked rice (bhat). Rice is considered cooling, so this stands for calming a fiery Mars.
+6. **Mangal mantra jaap:** the count depends on your kundli and sankalp.
+7. **Havan and purnahuti** with khair wood, ghee and havan samagri.
+8. **Aarti, prasad and rules for home**
 
-For more on the Bhat Puja by itself, read [Mangal Bhat Puja](https://mangalpujari.com/en/puja/mangal-bhat-puja-ujjain) on Panditji's other site.
+[Read about Bhat Puja by itself](mangal-bhat-puja-ujjain)
+
+## Puja samagri
+
+Panditji arranges everything. The main items are:
+
++ Mangal yantra
++ Red cloth
++ Red flowers and garland
++ Masoor dal
++ Cooked rice (bhat)
++ Panchamrit
++ Jaggery and red sandalwood
++ Kalash and coconut
++ Betel leaf, supari, kalava
++ Havan samagri and ghee
++ Fruit and sweets
++ Incense, lamp, camphor
+
+## Mangal mantras used in the puja
+
+> Mangal beej mantra | ॐ क्रां क्रीं क्रौं सः भौमाय नमः | Om kraam kreem kraum sah Bhaumaya namah. Traditional count 10,000
+
+> Mangal stotra | धरणीगर्भसंभूतं विद्युत्कान्तिसमप्रभम्। कुमारं शक्तिहस्तं तं मङ्गलं प्रणमाम्यहम्॥ | For daily recitation
+
+> Mangal Gayatri | ॐ अङ्गारकाय विद्महे शक्तिहस्ताय धीमहि। तन्नो भौमः प्रचोदयात्॥ | 11 or 108 times on Tuesdays
+
+## Choosing the day
+
+- **Tuesday:** Mars's own day and the most popular choice.
+- **Angarki Chaturthi:** a Chaturthi on a Tuesday, 22 June in 2027.
+- **Bhaumvati Amavasya:** an Amavasya on a Tuesday, 6 April and 31 August in 2027.
+- **Other days:** chosen by Mars's nakshatra or hora, with a smaller crowd.
+
+[See every date in 2027](puja-dates)
 
 ## What to keep ready
 
 - Date, time and place of birth
 - Your name, your father's name and your gotra (tell Panditji if you don't know it)
-- Clean traditional clothes, and no black
+- Clean clothes in red, saffron or yellow, and no black
 - Both kundlis, if a marriage is being discussed
+
+[All the rules for before and after](puja-niyam)
+
+## After the puja
+
+- Hanuman Chalisa on Tuesdays
+- The mantra Panditji gives you, for as many days as he says
+- A gift of red masoor, jaggery or red cloth
+- Good relations with your brothers, as Mars is the planet of brothers
 
 ## What does the puja cost
 
@@ -55,6 +104,12 @@ The person with the dosh is the one who needs to be there. For a puja after marr
 
 ### Can the puja be done if I can't come to Ujjain?
 Ask Panditji on WhatsApp. He will look at your chart and purpose and tell you whether a sankalp can be taken in your name.
+
+### Does the puja remove Mangal Dosh from my kundli?
+A kundli records the moment of birth and does not change. The puja is done for the shanti of Mars. No honest pandit guarantees a result.
+
+### How long before the wedding should it be done?
+After the match is fixed and before the wedding ceremonies begin is considered good. Some people do it while still looking for a match.
 
 ### What do I do after the puja?
 Panditji explains a few simple rules at the end, such as a Tuesday fast, a mantra or a donation. They can differ from chart to chart.

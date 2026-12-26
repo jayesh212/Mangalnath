@@ -1,13 +1,16 @@
 ---
 title: Kaal Sarp Dosh Puja in Ujjain: Vidhi, Duration, Dates, Booking
 desc: Kaal Sarp Dosh Shanti Puja in Ujjain with Rahu-Ketu jaap, naag-nagin puja and havan. Duration, best dates and what to bring. Ask Panditji on WhatsApp.
-h1: Kaal Sarp Dosh Shanti Puja in Ujjain
+h1: Kaal Sarp Dosh Shanti Puja
+sub: Ujjain, the city of Mahakal
 crumb: Kaal Sarp Dosh Puja
 theme: kaalsarp
 service: Kaal Sarp Dosh Shanti Puja
 wa: Pranam Panditji, I want to book a Kaal Sarp Dosh Puja in Ujjain. Please tell me the date and dakshina.
 lead: Ujjain, the city of Mahakal, has a long tradition of Rahu-Ketu shanti and serpent worship. Pandit Omprakash Ji Bharadwaj confirms the Kaal Sarp from your kundli and performs the puja in your name and gotra.
 facts: Duration | About 2 to 3 hours ;; Best days | Nag Panchami, Amavasya, Shivratri ;; Samagri | Arranged by Panditji ;; Stay | Finished the same day
+icon: naag
+art: naag
 ---
 ## First make sure you have it
 
@@ -21,20 +24,78 @@ A full Kaal Sarp forms only when all seven planets are on one side of Rahu and K
 
 If you are choosing between two places, read [Ujjain or Trimbakeshwar](ujjain-or-trimbakeshwar).
 
+## Who should do this puja
+
+- People whose full Kaal Sarp has been confirmed from the kundli
+- People starting or going through a Rahu or Ketu mahadasha
+- Those whose work keeps stalling at the last moment and whose kundli also shows this yog
+- Those who dream of snakes and have been advised shanti by Panditji
+
+For a partial Kaal Sarp, a [Rahu-Ketu Shanti](rahu-ketu-shanti-puja) is often considered enough.
+
 ## The puja, step by step
 
-1. **Sankalp** with your name, gotra and the type of Kaal Sarp.
-2. **Ganesh, Gauri, kalash and Navgraha puja**
-3. **Rahu-Ketu puja** with jaap of both mantras.
-4. **Naag-nagin puja:** a silver pair is worshipped, followed by visarjan.
-5. **Havan, purnahuti and aarti**
+1. **Reading the kundli:** Rahu's house, and [which of the twelve types](kaal-sarp-dosh-types) it is.
+2. **Bath and sankalp** with your name, gotra and the type of Kaal Sarp.
+3. **Ganesh, Gauri, kalash and Matruka puja**
+4. **Navgraha puja**
+5. **Rahu-Ketu puja and jaap** with black til, blue flowers and the mantras of both.
+6. **Naag-nagin puja:** a metal pair is consecrated, bathed in milk and worshipped.
+7. **Shiva abhishek:** the serpent is Shiva's ornament, so this shanti is considered incomplete without him.
+8. **Havan and purnahuti**
+9. **Visarjan of the naag-nagin pair, and aarti**
+
+## Puja samagri
+
+Panditji arranges everything. The main items are:
+
++ Naag-nagin pair
++ Rahu and Ketu images or yantra
++ Black til and urad
++ Milk, curd, ghee, honey
++ White and blue flowers
++ Bilva leaves and durva
++ Chandan and turmeric
++ Kalash and coconut
++ Betel leaf and supari
++ White and black cloth
++ Havan samagri
++ Incense, lamp, camphor
+
+## Mantras used in the puja
+
+> Naag Gayatri | ॐ नवकुलाय विद्महे विषदन्ताय धीमहि। तन्नो सर्पः प्रचोदयात्॥ | During the naag puja
+
+> Names of the nine naags | अनन्तं वासुकिं शेषं पद्मनाभं च कम्बलम्। शङ्खपालं धृतराष्ट्रं तक्षकं कालियं तथा॥ | Recited to honour all nine
+
+> Mahamrityunjaya mantra | ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥ | During the Shiva abhishek
+
+## Choosing the day
+
+- **Nag Panchami:** the biggest day of the year, 6 August in 2027.
+- **Amavasya:** once a month. Somvati and Shanishchari Amavasya are considered special.
+- **Mahashivratri:** 6 March in 2027. Ujjain is very crowded.
+- **Other days:** Mondays, Saturdays or Rahu's nakshatra, by muhurat.
+
+[See every date in 2027](puja-dates)
 
 ## What to keep ready
 
 - Date, time and place of birth, or a photo of your kundli
 - Name and gotra
 - Clean traditional clothes in white or a light colour, and no black
+- One set of clothes for after the visarjan and bath
 - A light meal or a fast beforehand, as Panditji advises
+
+[All the rules for before and after](puja-niyam)
+
+## After the puja
+
+- Offer water or milk on the Shivling on Mondays
+- One mala of Om Namah Shivaya, for as many days as Panditji says
+- A gift of black til or a blanket on Saturday
+- Naag puja every year on Nag Panchami
+- Never kill a snake
 
 ## What does the puja cost
 
@@ -52,6 +113,12 @@ It is usually done once. Some people repeat it when a Rahu or Ketu dasha begins.
 
 ### Can women do this puja?
 Yes. Women can take the sankalp in their own name and gotra. Tell Panditji which dates suit you.
+
+### Is a live snake needed?
+No. The puja uses a metal naag-nagin pair. Catching a live snake or using one for puja is wrong and against the law.
+
+### Is there a guarantee that things will improve?
+No. This is an act of faith and shanti. Be careful of anyone who gives a guarantee.
 
 ### Can my family come along?
 Yes. The person named in the sankalp sits for the puja and the family can be present.

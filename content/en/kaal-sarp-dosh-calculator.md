@@ -7,6 +7,7 @@ theme: kaalsarp
 tool: kaalsarp
 wa: Pranam Panditji, I want my kundli checked for Kaal Sarp Dosh.
 lead: Enter the birth details. The calculator compares the degrees of all seven planets with the Rahu-Ketu line and tells you whether the dosh is full, partial or not there at all.
+icon: kundli
 ---
 {{checker:kaalsarp}}
 

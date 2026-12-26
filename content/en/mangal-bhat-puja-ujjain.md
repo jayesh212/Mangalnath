@@ -1,0 +1,83 @@
+---
+title: Mangal Bhat Puja Ujjain: Meaning, Vidhi, Samagri and Rules
+desc: What Bhat Puja at Mangalnath, Ujjain is, why cooked rice is offered on the Shivling, the full vidhi, samagri, rules and timing. Ask Panditji on WhatsApp.
+h1: Mangal Bhat Puja
+sub: Mangalnath Temple, Ujjain
+crumb: Mangal Bhat Puja
+theme: mangal
+icon: bhat
+art: bhat
+service: Mangal Bhat Puja
+wa: Pranam Panditji, I want to do a Mangal Bhat Puja at Mangalnath. Please tell me the date and dakshina.
+lead: The Shivling at Mangalnath is dressed in cooked rice, called bhat. It is the puja this temple is best known for, and it is done to cool the fierce side of Mars.
+facts: Duration | About 1.5 to 2 hours ;; Best days | Tuesday, Angarki Chaturthi, Bhaumvati Amavasya ;; Samagri | Arranged by Panditji ;; Place | Mangalnath Temple, Ujjain
+---
+## Why rice is offered on the Shivling
+
+In Jyotish, Mars is a planet of fire. Anger, courage, blood and land are all linked with it. Both Ayurveda and folk tradition consider rice cooling. So the idea behind Bhat Puja is simple: where there is too much heat, offer something cool.
+
+At Mangalnath, Mangal is worshipped in the form of a Shivling. That is why the rice goes on the Shivling and not on an image of the planet.
+
+## Who this puja is for
+
+- People told that Mars is harsh in their kundli
+- A manglik bride or groom, before the wedding
+- Homes where tempers rise quickly and tension stays
+- Trouble with land, a house or a court case
+- Anyone who wishes to worship at Mangalnath, dosh or no dosh
+
+## The vidhi, step by step
+
+1. **Sankalp:** the puja opens with your name, gotra, place and purpose.
+2. **Ganesh-Gauri puja and kalash sthapana:** every Vedic puja begins here.
+3. **Panchamrit abhishek:** the Shivling is bathed with milk, curd, ghee, honey and sugar, then clean water.
+4. **Bhat shringar:** cooled cooked rice covers the Shivling, followed by kumkum, red flowers and bilva leaves.
+5. **Mangal mantra jaap:** chanted while the rice is offered and after it.
+6. **Aarti, prasad and blessing:** Panditji then explains what to do at home.
+
+## Samagri for Bhat Puja
+
+Panditji arranges all of it. For your information, the puja usually uses:
+
++ Cooked rice (bhat)
++ Milk, curd, ghee, honey, sugar
++ Red flowers and garland
++ Bilva leaves
++ Red cloth
++ Masoor dal
++ Jaggery
++ Kumkum, chandan, akshat
++ Janeu and kalava
++ Incense, lamp, camphor
++ Coconut and fruit
++ Gangajal
+
+## Bhat Puja or Mangal Dosh Puja
+
+| | Mangal Bhat Puja | Mangal Dosh Nivaran Puja |
+|---|---|---|
+| Main rite | Rice shringar of the Shivling | Bhat Puja with jaap and havan |
+| Duration | About 1.5 to 2 hours | About 2 to 3 hours |
+| When | Mild dosh, or out of faith | Strong dosh from the lagna |
+| Kundli | Helpful, not essential | Should be read first |
+
+[Read about the full Mangal Dosh Nivaran Puja](mangal-dosh-puja-ujjain)
+
+{{cta}}
+
+## FAQ
+
+### Can Bhat Puja be done without a kundli?
+Yes. Anyone can do it out of faith. If you are doing it for Mangal Dosh, it is better to have the kundli read first.
+
+### Do I need to bring the rice from home?
+No. Panditji arranges the rice and everything else.
+
+### How many times should it be done?
+Most people do it once. Some families do it every year on a Tuesday. That is a matter of faith, not a rule.
+
+### Can we do it after marriage?
+Yes. Husband and wife can sit for it together.
+
+### What time should I reach?
+Pujas usually run from morning to early afternoon. Panditji gives you your time in advance.

@@ -105,17 +105,18 @@
       chart.innerHTML = Kundli.draw({ label: `${M.h}. ${K.h}.`, sign: Dosh.sign(ref), planets, hot: M.clear || r.mangal.level === "mild" ? [] : [mh], serpent: r.kaalSarp.level === "yes" ? { from: Dosh.houseFrom(ref, p.Rahu), dir: r.kaalSarp.side === "rahu" ? 1 : -1 } : null });
       chart.classList.add("live");
       const cap = $("figcaption", chart.parentNode); if (cap) cap.textContent = r.timeKnown ? T(`आपकी लग्न कुंडली, लग्न ${SIGNS[Dosh.sign(ref)]}`, `Your lagna chart, ${SIGNS[Dosh.sign(ref)]} rising`) : T("आपकी चंद्र कुंडली (जन्म समय के बिना)", "Your Moon chart (no birth time)");
-      const found = !M.clear || !K.clear;
+      const ang = Dosh.sign(p.Mars) === Dosh.sign(p.Rahu), found = !M.clear || !K.clear || ang;
       const edge = p.Asc == null ? 9 : Math.min(p.Asc % 30, 30 - (p.Asc % 30));
       const moonEdge = p.Asc == null;
       const v = (x, cls) => `<div class="verdict ${cls} ${x.clear ? "clear" : x.soft ? "soft" : ""}"><h3>${x.h}</h3><p>${x.p}</p></div>`;
       const pair = [v(M, "mangal"), v(K, "kaalsarp")]; if (box.dataset.tool === "kaalsarp") pair.reverse();
-      const msg = T(`प्रणाम पंडित जी, मैंने वेबसाइट पर कुंडली जाँची।\nजन्म तिथि: ${b.date}\nसमय: ${b.time}\nस्थान: ${b.place}\nनतीजा: ${M.h}, ${K.h}\nकृपया कुंडली देखकर बताएँ कि मुझे क्या करना चाहिए।`, `Pranam Panditji, I checked my kundli on your website.\nBirth date: ${b.date}\nTime: ${b.time}\nPlace: ${b.place}\nResult: ${M.h}, ${K.h}\nPlease look at my chart and tell me what I should do.`);
+      const msg = T(`प्रणाम पंडित जी, मैंने वेबसाइट पर कुंडली जाँची।\nजन्म तिथि: ${b.date}\nसमय: ${b.time}\nस्थान: ${b.place}\nनतीजा: ${M.h}, ${K.h}${ang ? ", अंगारक योग" : ""}\nकृपया कुंडली देखकर बताएँ कि मुझे क्या करना चाहिए।`, `Pranam Panditji, I checked my kundli on your website.\nBirth date: ${b.date}\nTime: ${b.time}\nPlace: ${b.place}\nResult: ${M.h}, ${K.h}${ang ? ", Angarak Yog" : ""}\nPlease look at my chart and tell me what I should do.`);
       const share = T(`मंगल दोष और कालसर्प दोष की मुफ़्त जाँच यहाँ करें: ${S.share}`, `Check your kundli for Mangal Dosh and Kaal Sarp Dosh, free: ${S.share}`);
       const deg = (x) => { const m = Math.floor((x % 30) * 60); return `${Math.floor(m / 60)}° ${String(m % 60).padStart(2, "0")}′`; };
       out.innerHTML = `<h2>${T("आपका नतीजा", "Your result")}</h2>${pair.join("")}
         ${edge < 2.5 ? `<p class="note">${T("आपका जन्म लग्न बदलने के समय के पास हुआ है। कुछ मिनट के फ़र्क़ से नतीजा बदल सकता है।", "You were born close to a change of lagna. A few minutes' difference could change this result.")}</p>` : ""}
         ${moonEdge ? `<p class="note">${T("जन्म समय के बिना यह अनुमान है। पक्का नतीजा लग्न से आता है।", "Without a birth time this is an estimate. The firm answer comes from the lagna.")}</p>` : ""}
+        ${ang ? `<p class="note">${T("मंगल और राहु एक ही राशि में हैं। इसे अंगारक योग कहते हैं, इसलिए पंडित जी से इसके बारे में भी पूछें।", "Mars and Rahu are in the same sign, which is called Angarak Yog. Ask Panditji about this too.")}</p>` : ""}
         <p>${found ? T("अब यह नतीजा पंडित जी को भेजें। वे पूरी कुंडली देखकर बताएँगे कि घर के उपाय काफ़ी हैं या पूजा करानी चाहिए।", "Send this result to Panditji. He will read the whole chart and tell you whether home remedies are enough or a puja is advisable.") : T("इन दोनों दोषों के लिए पूजा की ज़रूरत नहीं दिखती। कोई और सवाल हो तो पंडित जी से पूछ सकते हैं।", "You don't appear to need a puja for either dosh. If something else is on your mind, you can ask Panditji.")}</p>
         <div class="btns"><a class="btn wa" href="${wa(msg)}" rel="nofollow">${S.waIcon}${found ? T("नतीजा पंडित जी को भेजें", "Send the result to Panditji") : T("पंडित जी से पूछें", "Ask Panditji")}</a></div>
         <details><summary>${T("ग्रहों की पूरी स्थिति देखें", "See all planet positions")}</summary><table><thead><tr><th>${T("ग्रह", "Planet")}</th><th>${T("राशि", "Sign")}</th><th>${T("अंश", "Degree")}</th><th>${T("भाव", "House")}</th></tr></thead><tbody>${p.Asc != null ? `<tr><td>${T("लग्न", "Lagna")}</td><td>${SIGNS[Dosh.sign(p.Asc)]}</td><td>${deg(p.Asc)}</td><td>1</td></tr>` : ""}${all.map((g) => `<tr><td>${NAMES[g][L]}</td><td>${SIGNS[Dosh.sign(p[g])]}</td><td>${deg(p[g])}</td><td>${Dosh.houseFrom(ref, p[g])}</td></tr>`).join("")}</tbody></table></details>
@@ -136,11 +137,18 @@
     location.href = wa([book.dataset.hello, ...lines].join("\n"));
   });
 
-  /* Instagram videos load only when pressed */
-  document.querySelectorAll("[data-reel]").forEach((b) => b.addEventListener("click", () => { const f = document.createElement("iframe"); f.src = `https://www.instagram.com/reel/${b.dataset.reel}/embed/`; f.title = b.textContent.trim(); f.allow = "autoplay; encrypted-media; fullscreen"; b.replaceWith(f); }));
+  /* Instagram's own player, loaded only when the videos come near the screen. Without it the links still work. */
+  const reels = $("[data-reels]");
+  if (reels && S.embeds && "IntersectionObserver" in window) new IntersectionObserver((seen, o) => {
+    if (!seen.some((x) => x.isIntersecting)) return;
+    o.disconnect();
+    const s = document.createElement("script"); s.async = true; s.src = "https://www.instagram.com/embed.js";
+    s.onload = () => window.instgrm?.Embeds.process();
+    document.body.append(s);
+  }, { rootMargin: "300px" }).observe(reels);
 
   /* fade dates that have passed; on the home page drop them */
   const n = new Date(), today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
   document.querySelectorAll("tr[data-date]").forEach((r) => { if (r.dataset.date < today) r.classList.add("gone"); });
-  document.querySelectorAll("[data-upcoming]").forEach((l) => { const li = [...l.children]; let k = 0; li.forEach((x) => { x.hidden = x.dataset.date < today || ++k > 5; }); });
+  document.querySelectorAll("[data-upcoming]").forEach((l) => { const li = [...l.children]; let k = 0; li.forEach((x) => { x.hidden = x.dataset.date < today || ++k > +l.dataset.upcoming; }); });
 })();

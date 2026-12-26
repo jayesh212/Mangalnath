@@ -6,6 +6,9 @@ crumb: About Panditji
 theme: both
 wa: Pranam Panditji, I saw your website and want to ask something.
 lead: Pandit Omprakash Ji Bharadwaj performs pujas at Mangalnath Temple, Ujjain. People contact him directly for Mangal Dosh and Kaal Sarp Dosh shanti, kundli reading and Navgraha puja.
+icon: temple
+art: temple
+sub: Mangalnath Temple, Ujjain
 ---
 ## What a puja with Panditji is like
 

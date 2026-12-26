@@ -6,6 +6,9 @@ crumb: Contact
 theme: both
 wa: Pranam Panditji, I want to ask about a puja.
 lead: WhatsApp is the easiest way. Fill in the form and your message opens in WhatsApp, ready to go. You press send yourself.
+icon: road
+art: ghat
+sub: WhatsApp, phone and Instagram
 ---
 {{booking}}
 

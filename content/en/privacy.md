@@ -6,6 +6,7 @@ crumb: Privacy
 theme: both
 wa: Pranam Panditji, I want to ask something.
 lead: This website does not collect your name, phone number or birth details.
+icon: list
 ---
 ## The calculators
 
@@ -17,7 +18,7 @@ When you press a WhatsApp button, your message opens in WhatsApp. It is sent onl
 
 ## Instagram videos
 
-A video loads only when you press it. Instagram may then set its own cookies.
+Videos load from Instagram when you scroll to them. Instagram may then set its own cookies.
 
 ## Hosting and cookies
 

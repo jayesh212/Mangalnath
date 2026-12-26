@@ -6,6 +6,9 @@ crumb: Ujjain trip
 theme: both
 wa: Pranam Panditji, I want to come to Ujjain for a puja. Please help me fix the date and time.
 lead: The puja takes about two to three hours, so from nearby cities you can come and go in a day. If you are travelling far, stay one night and visit Mahakal too.
+icon: road
+art: ghat
+sub: Getting there, staying and a two-day plan
 ---
 ## Distance and time
 
