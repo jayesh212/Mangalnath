@@ -1,6 +1,6 @@
 # mangalkalsarpdosh.com
 
-Mangal Dosh and Kaal Sarp Dosh website for Pandit Omprakash Ji Bharadwaj, Mangalnath Temple, Ujjain.
+Mangal Dosh and Kaal Sarp Dosh website for Pandit Om Bharadwaj, Mangalnath Temple, Ujjain.
 Plain HTML, CSS and JavaScript, built by one Node script with no dependencies. Hindi is at `/`, English at `/en/`.
 
 ## Edit
@@ -34,6 +34,6 @@ Run `npm i --no-save astronomy-engine && node scripts/dates.cjs 2028`, change th
 
 ## House rules
 - No prices on the site.
-- Always the full name, Pandit Omprakash Ji Bharadwaj. Acharya Omprakash Vyas is someone else.
+- The name is Pandit Om Bharadwaj, पंडित ओम भारद्वाज. WhatsApp goes to `phone`; `phone2` is for calls only.
 - Don't copy text from mangalpujari.com. Two sites with the same text compete with each other in search.
 - Only publish reviews that devotees wrote themselves.

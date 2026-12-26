@@ -1,6 +1,6 @@
 ---
-title: Puja Videos: Pandit Omprakash Ji Bharadwaj, Mangalnath Ujjain
-desc: Instagram videos of Pandit Omprakash Ji Bharadwaj. See pujas from Mangalnath, Ujjain before you decide.
+title: Puja Videos: Pandit Om Bharadwaj, Mangalnath Ujjain
+desc: Instagram videos of Pandit Om Bharadwaj. See pujas from Mangalnath, Ujjain before you decide.
 h1: Puja videos
 sub: Instagram @vedic_astro_om_bhardwaj
 crumb: Videos

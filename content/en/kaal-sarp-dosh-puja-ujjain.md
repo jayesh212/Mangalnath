@@ -7,7 +7,7 @@ crumb: Kaal Sarp Dosh Puja
 theme: kaalsarp
 service: Kaal Sarp Dosh Shanti Puja
 wa: Pranam Panditji, I want to book a Kaal Sarp Dosh Puja in Ujjain. Please tell me the date and dakshina.
-lead: Ujjain, the city of Mahakal, has a long tradition of Rahu-Ketu shanti and serpent worship. Pandit Omprakash Ji Bharadwaj confirms the Kaal Sarp from your kundli and performs the puja in your name and gotra.
+lead: Ujjain, the city of Mahakal, has a long tradition of Rahu-Ketu shanti and serpent worship. Pandit Om Bharadwaj confirms the Kaal Sarp from your kundli and performs the puja in your name and gotra.
 facts: Duration | About 2 to 3 hours ;; Best days | Nag Panchami, Amavasya, Shivratri ;; Samagri | Arranged by Panditji ;; Stay | Finished the same day
 icon: naag
 art: naag

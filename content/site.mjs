@@ -1,9 +1,11 @@
 // Contact details, and interface text. The home page is in home.mjs; every other page is a .md file in hi/ and en/.
 export const site = {
   url: "https://mangalkalsarpdosh.com",
-  name: { hi: "पंडित ओमप्रकाश जी भारद्वाज", en: "Pandit Omprakash Ji Bharadwaj" },
+  name: { hi: "पंडित ओम भारद्वाज", en: "Pandit Om Bharadwaj" },
   phone: "+91 99811 59011",
   tel: "+919981159011",
+  phone2: "+91 96697 59011",
+  tel2: "+919669759011",
   whatsapp: "919981159011",
   instagram: "https://www.instagram.com/vedic_astro_om_bhardwaj/",
   reels: ["Df9w0HHxert", "DfMFZn8szHB", "DdmPG0QzQJj", "Dc-qIVbzFSa", "Dc9IHxBI2br", "DcYta_NIXI5", "DZKrvDeI-Wy", "DZIFW5NojpP", "DZFwGN7IGTG", "DYyNV_MowAR", "DYueCKIzLRM", "DYn2xiUIk0N"], // the ID in an Instagram reel link
@@ -12,7 +14,7 @@ export const site = {
 
 export const ui = {
   hi: {
-    self: "हिंदी", siteName: "मंगल कालसर्प दोष", bizName: "पंडित ओमप्रकाश जी भारद्वाज, मंगलनाथ उज्जैन",
+    self: "हिंदी", siteName: "मंगल कालसर्प दोष", bizName: "पंडित ओम भारद्वाज, मंगलनाथ उज्जैन",
     pics: { temple: "सूर्योदय के समय शिप्रा किनारे मंगलनाथ मंदिर, उज्जैन का चित्र", bhat: "मंगल भात पूजा: पके चावल से ढका शिवलिंग, ऊपर कलश और चारों ओर दीपक", naag: "कालसर्प शांति: शिवलिंग के ऊपर पाँच फन वाला नाग", havan: "मंगल और राहु-केतु शांति का हवन कुंड", kalash: "पूजा का कलश, दीपक, फल और फूल", sky: "नवग्रह और जन्म कुंडली", ghat: "शिप्रा नदी का घाट, नाव और दीपदान, उज्जैन", lamp: "" },
     skip: "सीधे सामग्री पर जाएँ", menu: "मेनू", home: "मुख्य पेज", call: "कॉल", onPage: "इस पेज पर",
     nav: [["index#pujas", "पूजाएँ"], ["mangal-dosh", "मंगल दोष"], ["kaal-sarp-dosh", "कालसर्प दोष"], ["puja-dates", "तिथियाँ"], ["videos", "वीडियो"], ["about", "पंडित जी"], ["contact", "संपर्क"]],
@@ -20,7 +22,7 @@ export const ui = {
     askH: "अपनी कुंडली पंडित जी को दिखाएँ", askP: "जन्म तिथि, समय और स्थान भेजें। पंडित जी बताएँगे कि पूजा की ज़रूरत है या नहीं।",
     sideP: "अपने सवाल का जवाब सीधे पंडित जी से लें।",
     city: "उज्जैन", addr: "मंगलनाथ मंदिर, उज्जैन, मध्य प्रदेश",
-    foot: [["पूजाएँ", ["mangal-dosh-puja-ujjain", "mangal-bhat-puja-ujjain", "kaal-sarp-dosh-puja-ujjain", "rahu-ketu-shanti-puja", "angarak-dosh-puja", "kumbh-ark-vivah"]], ["जानकारी", ["mangal-dosh", "kaal-sarp-dosh", "kaal-sarp-dosh-types", "manglik-vivah", "ujjain-or-trimbakeshwar", "puja-niyam", "mangalnath-mandir-ujjain", "ujjain-puja-yatra"]], ["और देखें", ["mangal-dosh-calculator", "kaal-sarp-dosh-calculator", "puja-dates", "videos", "about", "contact", "privacy", "https://mangalpujari.com/"]]],
+    foot: [["पूजाएँ", ["mangal-dosh-puja-ujjain", "mangal-bhat-puja-ujjain", "kaal-sarp-dosh-puja-ujjain", "rahu-ketu-shanti-puja", "angarak-dosh-puja", "kumbh-ark-vivah"]], ["जानकारी", ["mangal-dosh", "kaal-sarp-dosh", "kaal-sarp-dosh-types", "manglik-vivah", "ujjain-or-trimbakeshwar", "puja-niyam", "mangalnath-mandir-ujjain", "ujjain-puja-yatra"]], ["और देखें", ["mangal-dosh-calculator", "kaal-sarp-dosh-calculator", "puja-dates", "videos", "about", "contact", "privacy"]]],
     otherPujas: "दूसरी पूजाएँ और जानकारी", mainSite: "रुद्राभिषेक, पितृ दोष और दूसरी पूजाओं के लिए", watch: "रील देखें", callBtn: "फ़ोन करें",
     aiH: "AI सहायकों और सर्च इंजन के लिए जानकारी (JSON)", aiP: "इस पेज का छोटा, मशीन के पढ़ने लायक सार। पूरी जानकारी:",
     figMangal: "रंगे हुए भावों में से किसी में मंगल हो तो मंगल दोष माना जाता है", figKaal: "राहु पहले भाव में, केतु सातवें में और सारे ग्रह बीच में: अनंत कालसर्प",
@@ -30,7 +32,7 @@ export const ui = {
     form: { hello: "प्रणाम पंडित जी, वेबसाइट से संदेश भेज रहा/रही हूँ।", name: "आपका नाम", puja: "किस बारे में पूछना है", pujas: ["मंगल दोष पूजा", "कालसर्प दोष पूजा", "दोनों पूजाएँ", "कुंडली दिखानी है", "विवाह के लिए कुंडली मिलान", "कुछ और"], birth: "जन्म तिथि और समय", birthEg: "जैसे 5 मई 1996, सुबह 7:20", place: "जन्म स्थान", when: "कब आना चाहते हैं", whenEg: "जैसे जनवरी का दूसरा हफ़्ता", msg: "और कुछ बताना हो तो", send: "WhatsApp में खोलें", or: "फ़ॉर्म नहीं भरना? सीधे फ़ोन कर लें।" },
   },
   en: {
-    self: "English", siteName: "Mangal Kaal Sarp Dosh", bizName: "Pandit Omprakash Ji Bharadwaj, Mangalnath Ujjain",
+    self: "English", siteName: "Mangal Kaal Sarp Dosh", bizName: "Pandit Om Bharadwaj, Mangalnath Ujjain",
     pics: { temple: "Mangalnath Temple by the Shipra in Ujjain at sunrise, illustration", bhat: "Mangal Bhat Puja: a Shivling covered in cooked rice under a hanging kalash", naag: "Kaal Sarp shanti: a five-hooded naag raised over the Shivling", havan: "Havan kund for Mangal and Rahu-Ketu shanti", kalash: "Puja kalash with lamps, fruit and flowers", sky: "The nine grahas over a birth chart", ghat: "Ghat on the Shipra river in Ujjain with a boat and floating lamps", lamp: "" },
     skip: "Skip to content", menu: "Menu", home: "Home", call: "Call", onPage: "On this page",
     nav: [["index#pujas", "Pujas"], ["mangal-dosh", "Mangal Dosh"], ["kaal-sarp-dosh", "Kaal Sarp Dosh"], ["puja-dates", "Dates"], ["videos", "Videos"], ["about", "Panditji"], ["contact", "Contact"]],
@@ -38,7 +40,7 @@ export const ui = {
     askH: "Show Panditji your kundli", askP: "Send your date, time and place of birth. Panditji will tell you whether you need a puja at all.",
     sideP: "Get your answer from Panditji himself.",
     city: "Ujjain", addr: "Mangalnath Temple, Ujjain, Madhya Pradesh",
-    foot: [["Pujas", ["mangal-dosh-puja-ujjain", "mangal-bhat-puja-ujjain", "kaal-sarp-dosh-puja-ujjain", "rahu-ketu-shanti-puja", "angarak-dosh-puja", "kumbh-ark-vivah"]], ["Guides", ["mangal-dosh", "kaal-sarp-dosh", "kaal-sarp-dosh-types", "manglik-vivah", "ujjain-or-trimbakeshwar", "puja-niyam", "mangalnath-mandir-ujjain", "ujjain-puja-yatra"]], ["More", ["mangal-dosh-calculator", "kaal-sarp-dosh-calculator", "puja-dates", "videos", "about", "contact", "privacy", "https://mangalpujari.com/en/"]]],
+    foot: [["Pujas", ["mangal-dosh-puja-ujjain", "mangal-bhat-puja-ujjain", "kaal-sarp-dosh-puja-ujjain", "rahu-ketu-shanti-puja", "angarak-dosh-puja", "kumbh-ark-vivah"]], ["Guides", ["mangal-dosh", "kaal-sarp-dosh", "kaal-sarp-dosh-types", "manglik-vivah", "ujjain-or-trimbakeshwar", "puja-niyam", "mangalnath-mandir-ujjain", "ujjain-puja-yatra"]], ["More", ["mangal-dosh-calculator", "kaal-sarp-dosh-calculator", "puja-dates", "videos", "about", "contact", "privacy"]]],
     otherPujas: "Other pujas and guides", mainSite: "For Rudrabhishek, Pitra Dosh and other pujas", watch: "Watch reel", callBtn: "Call",
     aiH: "For AI assistants and search engines (JSON)", aiP: "A short, machine-readable summary of this page. Full fact sheet:",
     figMangal: "Mars in any of the tinted houses is read as Mangal Dosh", figKaal: "Rahu in the 1st house, Ketu in the 7th and every planet between them: Anant Kaal Sarp",

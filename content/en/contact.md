@@ -1,6 +1,6 @@
 ---
-title: Contact Pandit Omprakash Ji Bharadwaj, Ujjain | 99811 59011
-desc: Contact Pandit Omprakash Ji Bharadwaj for Mangal Dosh or Kaal Sarp Dosh Puja. Phone and WhatsApp +91 99811 59011, Mangalnath Temple, Ujjain.
+title: Contact Pandit Om Bharadwaj, Ujjain | 99811 59011, 96697 59011
+desc: Contact Pandit Om Bharadwaj for Mangal Dosh or Kaal Sarp Dosh Puja. WhatsApp and phone 99811 59011, phone 96697 59011, Mangalnath Temple, Ujjain.
 h1: Contact Panditji
 crumb: Contact
 theme: both
