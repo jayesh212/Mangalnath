@@ -1,0 +1,34 @@
+name: Build and deploy mangalkalsarpdosh.com
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    # mangalpujari.com is served from the gh-pages branch of the mangalnath repository: never publish there.
+    if: github.event.repository.name != 'mangalnath' && github.event.repository.name != 'Mangalnath'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.mjs
+      - run: node test/check.mjs
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true
+      - name: Tell Bing and other IndexNow search engines about the update
+        continue-on-error: true
+        run: |
+          sleep 60
+          key=$(basename "$(ls dist/*.txt | grep -E '/[0-9a-f]{32}\.txt$')" .txt)
+          urls=$(grep -o '<loc>[^<]*' dist/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s .)
+          jq -n --arg k "$key" --argjson u "$urls" '{host:"mangalkalsarpdosh.com",key:$k,urlList:$u}' | curl -fsS -H 'Content-Type: application/json' -d @- https://api.indexnow.org/indexnow
