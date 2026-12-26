@@ -1,16 +1,15 @@
 name: Build and deploy mangalkalsarpdosh.com
 on:
   push:
-    branches: [main]
+    branches: [claude/project-thread-kxta73]
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: pages
+  group: mangalkalsarpdosh
   cancel-in-progress: true
 jobs:
   deploy:
-    # mangalpujari.com is served from the gh-pages branch of the mangalnath repository: never publish there.
-    if: github.event.repository.name != 'mangalnath' && github.event.repository.name != 'Mangalnath'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,5 +22,6 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-          publish_branch: gh-pages
+          # gh-pages holds the built mangalpujari.com and must stay as it is.
+          publish_branch: mangalkalsarpdosh
           force_orphan: true

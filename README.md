@@ -17,9 +17,12 @@ Plain HTML, CSS and JavaScript, built by one Node script with no dependencies. H
 - `node test/check.mjs` checks links, titles, structured data, that no price appears, and the kundli maths.
 
 ## Hosting
-GitHub Pages, from this site's own public repository: pushing to `main` builds, checks and publishes to its `gh-pages`
-branch. One repository can serve only one custom domain, and `jayesh212/mangalnath` already serves mangalpujari.com, so
-never publish this site to that repository's `gh-pages` and never merge this branch into its `site` branch.
+GitHub Pages in `jayesh212/mangalnath`. Pushing to `claude/project-thread-kxta73` builds and checks the site, then publishes
+the result to the `mangalkalsarpdosh` branch. Never edit that branch by hand, each publish replaces it.
+Settings > Pages must have branch `mangalkalsarpdosh`, folder `/ (root)`, and custom domain `mangalkalsarpdosh.com`.
+
+A repository can serve only one domain, so this takes mangalpujari.com offline. Its source (`site`) and built copy (`gh-pages`)
+stay untouched. To bring it back, set the Pages branch to `gh-pages` and the custom domain to `mangalpujari.com`.
 
 ## The kundli checker
 `assets/dosh.js` does the maths with [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT): Lahiri ayanamsa,
