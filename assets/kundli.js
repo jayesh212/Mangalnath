@@ -1,68 +1,50 @@
-/* Draws a North Indian kundli as an SVG string. Used by the build and by the checker. */
+/* Draws a North Indian kundli as an HTML string. Used by the build and by the checker. */
 (function (root) {
   const POLY = ["200,0 300,100 200,200 100,100", "0,0 200,0 100,100", "0,0 100,100 0,200", "0,200 100,100 200,200 100,300", "0,200 100,300 0,400", "0,400 100,300 200,400", "200,400 100,300 200,200 300,300", "200,400 300,300 400,400", "400,400 300,300 400,200", "400,200 300,300 200,200 300,100", "400,200 300,100 400,0", "400,0 300,100 200,0"];
-  const MID = [[200, 92], [100, 38], [36, 100], [96, 200], [36, 300], [100, 364], [200, 308], [300, 364], [364, 300], [304, 200], [364, 100], [300, 38]];
+  const MID = [[200, 92], [100, 39], [39, 100], [96, 200], [39, 300], [100, 361], [200, 308], [300, 361], [361, 300], [304, 200], [361, 100], [300, 39]];
   // Where the sign number sits: the corner of each house nearest the middle of its side.
   const NUM = [[200, 184], [100, 88], [87, 104], [184, 204], [87, 304], [100, 320], [200, 224], [300, 320], [313, 304], [216, 204], [313, 104], [300, 88]];
 
-  // Points along a smooth curve through the given house centres.
-  function curve(houses, per) {
-    const p = houses.map((h) => MID[h - 1]);
-    const out = [];
-    for (let i = 0; i < p.length - 1; i++) {
-      const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
-      for (let k = 0; k < per; k++) {
-        const t = k / per, t2 = t * t, t3 = t2 * t;
-        out.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t3)));
-      }
-    }
-    out.push(p[p.length - 1]);
-    return out;
+  // The painted pictures (scripts/kundli.cjs) run from BOX[0] and are BOX[1] wide.
+  const BOX = [-40, 480];
+
+  // Each graha as its own gemstone: [light, middle, dark, letter].
+  const GEM = {
+    su: ["#FF9A8C", "#C8102E", "#5E0312", "#fff"], mo: ["#FFFFFF", "#F1ECE4", "#A99F92", "#3A1A12"], ma: ["#FFB08A", "#E0401F", "#7C1408", "#fff"],
+    me: ["#8BE3B0", "#0E8A50", "#033D22", "#fff"], ju: ["#FFF1A8", "#F0BE2E", "#93640A", "#3A1A12"], ve: ["#FFFFFF", "#DCEBF3", "#8AA5B5", "#3A1A12"],
+    sa: ["#8FB2FF", "#1F3FA6", "#0A1650", "#fff"], ra: ["#E8A070", "#8A3A14", "#3A1204", "#fff"], ke: ["#F2EFB0", "#B5AE58", "#5C5718", "#2E1408"],
+  };
+  const KEY = { "सू": "su", "चं": "mo", "मं": "ma", "बु": "me", "गु": "ju", "शु": "ve", "श": "sa", "रा": "ra", "के": "ke", Su: "su", Mo: "mo", Ma: "ma", Me: "me", Ju: "ju", Ve: "ve", Sa: "sa", Ra: "ra", Ke: "ke" };
+  const DEFS = `<defs><linearGradient id="k-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".45" stop-color="#C98F2C"/><stop offset="1" stop-color="#6B3F0C"/></linearGradient>${Object.entries(GEM).map(([k, [a, b, c]]) => `<radialGradient id="k-${k}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${a}"/><stop offset=".42" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join("")}</defs>`;
+
+  // The gems of one house: in rows, or in columns where the house is tall and narrow.
+  function gems(h, list) {
+    const tall = [3, 5, 9, 11].includes(h), rows = [];
+    for (let i = 0; i < list.length; i += 3) rows.push(list.slice(i, i + 3));
+    const r = rows.length > 2 ? 11 : rows.length > 1 ? 13.5 : 17, gap = 2 * r + 2.5;
+    return rows.map((row, i) => row.map((t, j) => {
+      const a = (j - (row.length - 1) / 2) * gap, b = (i - (rows.length - 1) / 2) * gap;
+      const k = KEY[t], x = (MID[h - 1][0] + (tall ? b : a)).toFixed(1), y = (MID[h - 1][1] + (tall ? a : b)).toFixed(1);
+      return `<g transform="translate(${x} ${y})${r === 17 ? "" : ` scale(${(r / 17).toFixed(2)})`}"><circle cx="1.5" cy="2.5" r="18" fill="#2A0804" opacity=".35"/><circle r="17.4" fill="url(#k-rim)"/><circle r="14.6" fill="#4A1A08"/><circle r="13.8" fill="url(#k-${k})"/><ellipse cx="-3.5" cy="-8.4" rx="6.6" ry="3" fill="#fff" opacity=".5" transform="rotate(-22 -3.5 -8.4)"/><text y="6" fill="${GEM[k][3]}">${t}</text></g>`;
+    }).join("")).join("");
   }
 
-  // Serpent from Rahu's house (mouth) to Ketu's house (tail). dir is +1 or -1 through the houses.
-  function serpent(from, dir) {
-    const houses = Array.from({ length: 7 }, (_, i) => ((from - 1 + dir * i + 120) % 12) + 1);
-    const pts = curve(houses, 9);
-    const n = pts.length;
-    const at = (i, j) => pts[i][j].toFixed(1);
-    let s = "";
-    // The same body twice: a wider ink line first, then the pale fill, which leaves an outline.
-    for (const [cls, extra] of [["sn", 3], ["sf", 0]])
-      for (let i = n - 2; i >= 0; i--) s += `<line class="${cls}" x1="${at(i, 0)}" y1="${at(i, 1)}" x2="${at(i + 1, 0)}" y2="${at(i + 1, 1)}" stroke-width="${(i < 3 ? 23 - i : 20 * (1 - i / n) + 3) + extra}"/>`.replace(/stroke-width="([\d.]+)"/, (_, w) => `stroke-width="${(+w).toFixed(1)}"`);
-    // Belly bands across the body.
-    for (let i = 4; i < n - 6; i += 2) {
-      const dx = pts[i + 1][0] - pts[i - 1][0], dy = pts[i + 1][1] - pts[i - 1][1], l = Math.hypot(dx, dy) || 1, w = (20 * (1 - i / n) + 3) / 2 - 1;
-      s += `<line class="sc" x1="${(pts[i][0] - (dy / l) * w).toFixed(1)}" y1="${(pts[i][1] + (dx / l) * w).toFixed(1)}" x2="${(pts[i][0] + (dy / l) * w).toFixed(1)}" y2="${(pts[i][1] - (dx / l) * w).toFixed(1)}"/>`;
-    }
-    s += `<path class="bl" fill="none" stroke-linecap="round" d="M${pts.slice(4, n - 8).map((q) => q.map((v) => v.toFixed(1)).join(" ")).join("L")}"/>`;
-    // Hood, eyes and tongue, turned to face away from the body.
-    const [hx, hy] = pts[0], turn = (Math.atan2(hy - pts[2][1], hx - pts[2][0]) * 180) / Math.PI;
-    s += `<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${turn.toFixed(1)})"><path class="to" d="M44 0h11m0 0 7-5m-7 5 7 5"/><path class="hd" d="M-14-12C0-30 28-24 45-5q3 5 0 10C28 24 0 30-14 12Z"/><circle class="ey" cx="32" cy="-7.5" r="3.2"/><circle class="ey" cx="32" cy="7.5" r="3.2"/></g>`;
-    return `<g class="serpent" aria-hidden="true">${s}</g>`;
-  }
-
-  /* o: { label, planets: {house: [text]}, sign: 0-11 of house 1 or null, hot: [houses], rahu: house, ketu: house, serpent: {from, dir} } */
+  /* The small key charts: { label, rahu: house, ketu: house }.
+     The full chart: { label, planets: {house: [text]}, sign: 0-11 of house 1 or null, numbers, hot: [houses], serpent: {from, dir}, base: folder of the pictures } */
   function draw(o) {
-    const hot = o.hot || [];
-    let s = POLY.map((p, i) => `<polygon points="${p}" class="h${hot.includes(i + 1) ? " hot" : ""}${o.rahu === i + 1 ? " r" : o.ketu === i + 1 ? " k" : ""}"/>`).join("");
-    if (o.serpent) s += serpent(o.serpent.from, o.serpent.dir);
+    if (o.rahu) return `<svg class="kundli" viewBox="-14 -14 428 428" ${o.label ? `role="img" aria-label="${o.label}"` : 'aria-hidden="true"'}>${POLY.map((p, i) => `<polygon points="${p}" class="h${o.rahu === i + 1 ? " r" : o.ketu === i + 1 ? " k" : ""}"/>`).join("")}</svg>`;
+    const img = (f) => `<img src="${o.base}${f}.webp" width="1000" height="1000" alt="" loading="lazy" decoding="async">`;
+    const svg = (s) => `<svg viewBox="${BOX[0]} ${BOX[0]} ${BOX[1]} ${BOX[1]}" aria-hidden="true">${s}</svg>`;
+    let s = DEFS;
     for (let h = 1; h <= 12; h++) {
       const n = o.sign == null ? (o.numbers ? h : "") : ((o.sign + h - 1) % 12) + 1;
       if (n !== "") s += `<text class="n" x="${NUM[h - 1][0]}" y="${NUM[h - 1][1]}">${n}</text>`;
-      const t = (o.planets && o.planets[h]) || [];
-      const per = [3, 5, 9, 11].includes(h) ? 2 : 3;
-      const rows = [];
-      for (let i = 0; i < t.length; i += per) rows.push(t.slice(i, i + per));
-      const step = rows.length > 2 ? 19 : 23;
-      rows.forEach((r, i) => {
-        s += `<text class="g" x="${MID[h - 1][0]}" y="${(MID[h - 1][1] + 7 + (i - (rows.length - 1) / 2) * step).toFixed(1)}">${r.map((x) => `<tspan class="${/^(मं|Ma)$/.test(x) ? "ma" : /^(रा|के|Ra|Ke)$/.test(x) ? "rk" : ""}">${x}</tspan>`).join(" ")}</text>`;
-      });
+      s += gems(h, (o.planets && o.planets[h]) || []);
     }
-    if (!o.rahu) s = `<path class="fr" d="M-8-8H408V408H-8Z"/><path class="fr2" d="M-12-12H412V412H-12Z"/>` + s;
-    return `<svg class="kundli" viewBox="-14 -14 428 428" ${o.label ? `role="img" aria-label="${o.label}"` : 'aria-hidden="true"'}>${s}</svg>`;
+    const hot = (o.hot || []).map((h) => `<polygon points="${POLY[h - 1]}"/>`).join("");
+    return `<div class="kundli-full" role="img" aria-label="${o.label}">${img("kundli")}${hot ? svg(hot).replace("<svg", '<svg class="hot"') : ""}${o.serpent ? img(`naag-${o.serpent.from}${o.serpent.dir > 0 ? "f" : "b"}`) : ""}${svg(s)}</div>`;
   }
-  const api = { draw };
+  const api = { draw, MID, BOX };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.Kundli = api;
 })(typeof self !== "undefined" ? self : this);

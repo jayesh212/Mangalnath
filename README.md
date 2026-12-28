@@ -9,8 +9,8 @@ Plain HTML, CSS and JavaScript, built by one Node script with no dependencies. H
 - In a page, `+ item` lists samagri, `> name | mantra | use` makes a mantra card, and `1.` lists become the vidhi timeline.
 - Photos: `photos.mjs` lists each photo, its Pexels number and its crop. Originals are in `photos/`. `node scripts/photos.cjs`
   frames them into `assets/photos/`; then run `node scripts/images.cjs` for the share images. Use only photos whose licence
-  allows business use, or Pandit Ji's own. `scenes.mjs` has the frames and the few drawings still used (Mangalnath temple,
-  kundli). `art.mjs` has the small line icons.
+  allows business use, or Pandit Ji's own. `bhat` and `mandir` were supplied by Jay. `scenes.mjs` has the
+  frames and the one drawing still used (the round kundli icon). `art.mjs` has the small line icons.
 - The twelve Kaal Sarp types: `content/types.json`.
 - Colours and layout: `assets/site.css`, in the maroon and white style of mangalpujari.com.
 
@@ -27,6 +27,9 @@ A repository can serve only one domain, so this takes mangalpujari.com offline. 
 stay untouched. To bring it back, set the Pages branch to `gh-pages` and the custom domain to `mangalpujari.com`.
 
 ## The kundli checker
+`assets/kundli.js` lays the planets, as gemstones, over pictures painted by `node scripts/kundli.cjs`: the framed paper and the
+cobra for each house of Rahu. Run that script again only to change how they look.
+
 `assets/dosh.js` does the maths with [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT): Lahiri ayanamsa,
 mean Rahu, whole-sign houses. It agrees with Swiss Ephemeris to within 0.02 degrees. It runs in the visitor's browser and
 sends nothing anywhere. Place data in `assets/cities.txt` is from [GeoNames](https://www.geonames.org/) (CC BY 4.0).

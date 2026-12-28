@@ -323,31 +323,25 @@ body { overflow-x: clip; }
 .go { margin: 22px 0 0; font-weight: 600; }
 .band + .band:not(.band-sandal):not(.band-maroon) { border-top: 1px solid var(--line); }
 
-/* kundli */
+/* kundli: the small key charts, then the full painted one */
 .kundli { width: 100%; height: auto; display: block; overflow: visible; }
-.kundli .h { fill: var(--paper); stroke: var(--maroon); stroke-width: 1.6; stroke-linejoin: round; }
-.kundli .hot { fill: #F6DDD6; }
-.kundli .r { fill: var(--maroon); }
-.kundli .k { fill: #DDB9A6; }
-.kundli .n { font: 400 13px var(--body); fill: var(--gold-text); text-anchor: middle; }
-.kundli .g { font: 600 21px var(--body); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
-.kundli .ma { fill: #B3261E; }
-.kundli .rk { fill: var(--maroon); }
-.kundli line { stroke-linecap: round; }
-.kundli .sn { stroke: var(--gold); }
-.kundli .sf { stroke: #FBF1DC; }
-.kundli .sc { stroke: #D9C39B; stroke-width: 1.2; }
-.kundli .hd { fill: #FBF1DC; stroke: var(--gold); stroke-width: 1.8; }
-.kundli .ey { fill: var(--maroon); }
-.kundli .to { fill: none; stroke: #B3261E; stroke-width: 2; stroke-linecap: round; }
+.kundli .h { fill: #FFF9EE; stroke: var(--maroon); stroke-width: 1.6; stroke-linejoin: round; }
+.kundli .r { fill: #B3261E; }
+.kundli .k { fill: #E3B454; }
+.kundli-full { position: relative; aspect-ratio: 1; }
+.kundli-full > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kundli-full .hot { mix-blend-mode: multiply; }
+.kundli-full .hot polygon { fill: #E2532F; opacity: .42; }
+.kundli-full text { text-anchor: middle; font: 600 18px var(--body); }
+.kundli-full .n { font-size: 15px; fill: #5A0C1A; paint-order: stroke; stroke: #FBEFD3; stroke-width: 4px; stroke-linejoin: round; }
 figure { margin: 0; }
 figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: 10px; text-align: center; }
-.puja-main figure { max-width: 420px; margin: 1.6em 0; }
+.puja-main figure { max-width: 480px; margin: 1.6em 0; }
 
 /* checker */
 .checker { display: grid; gap: 28px; margin-top: 26px; align-items: center; }
 .checker > * { min-width: 0; }
-.checker figure { max-width: 420px; width: 100%; margin: 0; justify-self: center; }
+.checker figure { max-width: 480px; width: 100%; margin: 0; justify-self: center; }
 .tool { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--line); }
 .tool form { display: grid; gap: 16px; }
 .tool fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -501,7 +495,7 @@ td:first-child { font-weight: 500; }
   .puja-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .puja-card { padding: 26px; }
   .home-check { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 72px; margin-top: 34px; }
-  .home-check figure { max-width: 460px; }
+  .home-check figure { max-width: 520px; }
   .dosh { grid-template-columns: 1fr 1fr; gap: 72px; }
   .dosh:nth-of-type(even) .dosh-art { order: -1; }
   .leaves { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -530,19 +524,6 @@ td:first-child { font-weight: 500; }
 .reel-fallback > :not(.pic) { position: relative; z-index: 2; }
 .reel-fallback small { color: #F6DDA6; }
 @media (min-width: 900px) { .hero-side { max-width: none; } .hero-in { grid-template-columns: 1fr 1fr; } }
-
-/* kundli, in the colours of the pictures */
-.kundli .h { fill: #FFF9EE; }
-.kundli .hot { fill: #F3BFA6; }
-.kundli .fr { fill: none; stroke: #D9A441; stroke-width: 6; }
-.kundli .fr2 { fill: none; stroke: var(--maroon); stroke-width: 1.4; }
-.kundli .sn, .kundli .hd { stroke: #5E0F1C; }
-.kundli .sf { stroke: #E3B454; }
-.kundli .hd { fill: #F6D88E; }
-.kundli .sc { stroke: #A8722B; stroke-width: 1.3; }
-.kundli .bl { stroke: #FFF0CC; stroke-width: 5; stroke-dasharray: 1 9; }
-.dozen .kundli .r, .types .kundli .r { fill: #B3261E; }
-.dozen .kundli .k, .types .kundli .k { fill: #E3B454; }
 
 .photo { margin: 24px 0; max-width: 340px; }
 .photo figcaption { margin-top: 8px; font-size: .95rem; color: var(--ink-soft); }

@@ -102,7 +102,8 @@
       for (const g of all) (planets[Dosh.houseFrom(ref, p[g])] ||= []).push(SHORT[g][L]);
       const M = mangalText(r.mangal, r.timeKnown), K = kaalText(r.kaalSarp);
       const mh = Dosh.houseFrom(ref, p.Mars);
-      chart.innerHTML = Kundli.draw({ label: `${M.h}. ${K.h}.`, sign: Dosh.sign(ref), planets, hot: M.clear || r.mangal.level === "mild" ? [] : [mh], serpent: r.kaalSarp.level === "yes" ? { from: Dosh.houseFrom(ref, p.Rahu), dir: r.kaalSarp.side === "rahu" ? 1 : -1 } : null });
+      const base = $("img", chart).getAttribute("src").replace(/[^/]*$/, "");
+      chart.innerHTML = Kundli.draw({ base, label: `${M.h}. ${K.h}.`, sign: Dosh.sign(ref), planets, hot: M.clear || r.mangal.level === "mild" ? [] : [mh], serpent: r.kaalSarp.level === "yes" ? { from: Dosh.houseFrom(ref, p.Rahu), dir: r.kaalSarp.side === "rahu" ? 1 : -1 } : null });
       chart.classList.add("live");
       const cap = $("figcaption", chart.parentNode); if (cap) cap.textContent = r.timeKnown ? T(`आपकी लग्न कुंडली, लग्न ${SIGNS[Dosh.sign(ref)]}`, `Your lagna chart, ${SIGNS[Dosh.sign(ref)]} rising`) : T("आपकी चंद्र कुंडली (जन्म समय के बिना)", "Your Moon chart (no birth time)");
       const ang = Dosh.sign(p.Mars) === Dosh.sign(p.Rahu), found = !M.clear || !K.clear || ang;

@@ -1,6 +1,7 @@
 // Real photos, each set in the site's gold frame by `node scripts/photos.cjs`, which writes assets/photos/*.webp.
-// All are from Pexels (https://www.pexels.com/license/): free for business use, may be edited, no credit needed.
-// name: [Pexels number, frame, middle of the crop across, middle of the crop down, crop width], each as a share of the photo.
+// Numbers are from Pexels (https://www.pexels.com/license/): free for business use, may be edited, no credit needed.
+// Names (bhat, mandir) are pictures Jay supplied on 28 December 2026.
+// name: [picture, frame, middle of the crop across, middle of the crop down, crop width], each as a share of the photo.
 export const sizes = { hero: [600, 660], arch: [560, 580], wide: [900, 520] };
 export const photos = {
   shivling: [36679932, "hero", 0.56, 0.62, 0.86],
@@ -8,6 +9,8 @@ export const photos = {
   naga: [38312877, "arch", 0.52, 0.5, 0.62],
   shiva: [3810915, "arch", 0.5, 0.55, 1],
   flowers: [39237028, "arch", 0.48, 0.55, 0.58],
+  bhat: ["bhat", "arch", 0.665, 0.6, 0.54],
+  temple: ["mandir", "wide", 0.5, 0.45, 0.97],
   linga: [18354294, "arch", 0.55, 0.7, 0.9],
   havan: [37531063, "arch", 0.52, 0.5, 0.64],
   fire: [36180094, "arch", 0.55, 0.68, 0.95],
@@ -26,7 +29,8 @@ export const photos = {
 // The round pictures: the same, without a frame name.
 export const medalPhotos = {
   mangal: [18354294, 0.56, 0.66, 0.62],
-  bhat: [39237028, 0.48, 0.52, 0.36],
+  bhat: ["bhat", 0.655, 0.56, 0.34],
+  temple: ["mandir", 0.21, 0.32, 0.36],
   naag: [37701166, 0.53, 0.47, 0.5],
   rahu: [39022924, 0.5, 0.5, 0.36],
   fire: [37531063, 0.57, 0.38, 0.36],

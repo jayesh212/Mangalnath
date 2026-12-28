@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { site, ui } from "./content/site.mjs";
 import { home } from "./content/home.mjs";
 import * as art from "./art.mjs";
-import { scenes, medals } from "./scenes.mjs";
+import { medals } from "./scenes.mjs";
 import { photos, medalPhotos, sizes } from "./photos.mjs";
 
 const require = createRequire(import.meta.url);
@@ -41,7 +41,7 @@ const flower = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 
 /* ---------- pictures ---------- */
 const pic = (lang, k, o = {}) => {
-  const [w, h] = photos[k] ? sizes[photos[k][1]] : scenes[k].slice(1), src = photos[k] ? `photos/${k}.webp` : `art/${k}.svg`;
+  const [w, h] = sizes[photos[k][1]], src = `photos/${k}.webp`;
   return `<img class="pic" src="${asset(lang, src)}" width="${w}" height="${h}" alt="${o.plain ? "" : esc(ui[lang].pics[k])}"${o.first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
 };
 const medal = (lang, k, o = {}) => `<img class="medal" src="${asset(lang, medalPhotos[k] ? `photos/icon-${k}.webp` : `art/icon-${k}.svg`)}" width="120" height="120" alt=""${o.first ? "" : ' loading="lazy" decoding="async"'}>`;
@@ -106,8 +106,8 @@ const widgets = {
   chart: (p, kind) => {
     const u = ui[p.lang];
     const svg = kind === "mangal"
-      ? draw({ label: u.figMangal, numbers: true, planets: put(p.lang, { 1: ["मं"], 4: ["मं"], 7: ["मं"], 8: ["मं"], 12: ["मं"] }), hot: [1, 4, 7, 8, 12] })
-      : draw({ label: u.figKaal, numbers: true, planets: put(p.lang, { 1: ["रा"], 2: ["चं"], 3: ["गु"], 4: ["सू", "बु"], 5: ["शु"], 6: ["श", "मं"], 7: ["के"] }), serpent: { from: 1, dir: 1 } });
+      ? draw({ base: asset(p.lang, "photos/"), label: u.figMangal, numbers: true, planets: put(p.lang, { 1: ["मं"], 4: ["मं"], 7: ["मं"], 8: ["मं"], 12: ["मं"] }), hot: [1, 4, 7, 8, 12] })
+      : draw({ base: asset(p.lang, "photos/"), label: u.figKaal, numbers: true, planets: put(p.lang, { 1: ["रा"], 2: ["चं"], 3: ["गु"], 4: ["सू", "बु"], 5: ["शु"], 6: ["श", "मं"], 7: ["के"] }), serpent: { from: 1, dir: 1 } });
     return `<figure>${svg}<figcaption>${kind === "mangal" ? u.figMangal : u.figKaal}</figcaption></figure>`;
   },
   types: (p) => `<div class="types">${types.map((t, i) => {
@@ -148,7 +148,7 @@ function events() {
 function checker(lang, tool, own) {
   const f = ui[lang].check;
   const demo = { lagna: 4, planets: put(lang, { 1: ["रा"], 2: ["चं"], 3: ["गु"], 4: ["सू", "बु"], 5: ["शु"], 6: ["श"], 7: ["मं", "के"] }) };
-  const chart = `<figure><div data-chart>${draw({ label: f.demo, sign: demo.lagna, planets: demo.planets, hot: tool === "kaalsarp" ? [] : [7], serpent: { from: 1, dir: 1 } })}</div><figcaption>${f.demo}</figcaption></figure>`;
+  const chart = `<figure><div data-chart>${draw({ base: asset(lang, "photos/"), label: f.demo, sign: demo.lagna, planets: demo.planets, hot: tool === "kaalsarp" ? [] : [7], serpent: { from: 1, dir: 1 } })}</div><figcaption>${f.demo}</figcaption></figure>`;
   const form = `<div class="tool"><form novalidate>
 <fieldset><legend>${f.date}</legend><div class="row"><input id="c-dd" name="dd" inputmode="numeric" maxlength="2" placeholder="${f.dd}" aria-label="${f.dd}" autocomplete="off"><select id="c-mo" name="mo" aria-label="${f.mo}"><option value="">${f.mo}</option>${MONTHS[lang].map((m, i) => `<option value="${i + 1}">${m}</option>`).join("")}</select><input id="c-yy" name="yy" inputmode="numeric" maxlength="4" placeholder="${f.yy}" aria-label="${f.yy}" autocomplete="off"></div></fieldset>
 <fieldset><legend>${f.time}</legend><div class="row"><input id="c-hh" name="hh" inputmode="numeric" maxlength="2" placeholder="${f.hh}" aria-label="${f.hh}" autocomplete="off"><input id="c-mm" name="mm" inputmode="numeric" maxlength="2" placeholder="${f.mm}" aria-label="${f.mm}" autocomplete="off"><select id="c-ap" name="ap" aria-label="AM / PM"><option value="am">AM</option><option value="pm">PM</option></select></div><label class="tick"><input id="c-unknown" name="unknown" type="checkbox">${f.unknown}</label></fieldset>
@@ -285,7 +285,7 @@ function homePage(lang) {
 <section class="band band-maroon"><div class="wrap away"><div class="away-art">${pic(lang, "diya", { plain: true })}</div><div><h2>${h.awayH}</h2><p>${h.awayP}</p><a class="btn wa" href="${wa(h.awayWa)}" rel="nofollow">${icon.wa}${u.waAsk}</a></div></div></section>
 <section class="band"><div class="wrap">${head(h.readH)}<ul class="guides">${h.read.map(([s, d]) => `<li><a href="${l(s)}">${medal(lang, P[s].icon)}<span><b>${P[s].crumb}</b>${d}</span></a></li>`).join("")}</ul></div></section>
 <section class="band band-sandal"><div class="wrap faq-wrap">${head(h.faqH, "", " center")}${h.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${inline(a, lang)}</p></details>`).join("")}</div></section>
-<section class="band"><div class="wrap visit"><div>${head(h.visitH)}<p>${h.visitP}</p><p class="visit-links">${h.visitLinks.map(([s, t]) => `<a class="text-link" href="${l(s)}">${t}</a>`).join("")}<a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Mangalnath+Temple+Ujjain" rel="noopener">${h.map}</a></p><div class="visit-card"><p class="visit-card-h">${h.cardH}</p><p class="visit-phone"><a href="tel:${site.tel}">${site.phone}</a><br><a href="tel:${site.tel2}">${site.phone2}</a></p><p class="muted">${h.cardP}</p>${three(lang, h.wa)}</div></div><div class="visit-art">${pic(lang, "ghat")}</div></div></section>`;
+<section class="band"><div class="wrap visit"><div>${head(h.visitH)}<p>${h.visitP}</p><p class="visit-links">${h.visitLinks.map(([s, t]) => `<a class="text-link" href="${l(s)}">${t}</a>`).join("")}<a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Mangalnath+Temple+Ujjain" rel="noopener">${h.map}</a></p><div class="visit-card"><p class="visit-card-h">${h.cardH}</p><p class="visit-phone"><a href="tel:${site.tel}">${site.phone}</a><br><a href="tel:${site.tel2}">${site.phone2}</a></p><p class="muted">${h.cardP}</p>${three(lang, h.wa)}</div></div><div class="visit-art">${pic(lang, "temple")}</div></div></section>`;
   return shell(p, main, h.faq.map(([q, a]) => [q, inline(a, lang)]));
 }
 
@@ -302,7 +302,6 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "en"), { recursive: true });
 fs.cpSync("assets", path.join(OUT, "assets"), { recursive: true });
 fs.mkdirSync(path.join(OUT, "assets/art"), { recursive: true });
-for (const k of ["temple"]) fs.writeFileSync(path.join(OUT, `assets/art/${k}.svg`), scenes[k][0]());
 for (const k in medals) if (!medalPhotos[k]) fs.writeFileSync(path.join(OUT, `assets/art/icon-${k}.svg`), medals[k]());
 const write = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 for (const lang of LANGS) for (const s of slugs) write(`${lang === "en" ? "en/" : ""}${s}.html`, s === "index" ? homePage(lang) : inner(pages[lang][s]));
