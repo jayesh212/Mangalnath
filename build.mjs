@@ -2,6 +2,7 @@
 // `node build.mjs --preview` writes preview/ with relative links that work from any folder.
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { site, ui } from "./content/site.mjs";
 import { home } from "./content/home.mjs";
@@ -28,6 +29,8 @@ const href = (from, lang, to) => { const [slug, hash] = to.split("#"); return li
 const link = (from, lang, slug) => !PREVIEW ? route(lang, slug)
   : (from === "en" ? (lang === "en" ? "" : "../") : (lang === "en" ? "en/" : "")) + slug + ".html";
 const asset = (from, f) => PREVIEW ? (from === "en" ? "../" : "") + "assets/" + f : "/assets/" + f;
+// Styles and scripts carry a version, so a returning visitor never gets new pages with an old stylesheet.
+const VERSION = createHash("sha1").update(["site.css", "app.js", "kundli.js", "dosh.js"].map((f) => read("assets/" + f)).join("")).digest("hex").slice(0, 8);
 const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 /* ---------- icons ---------- */
@@ -230,7 +233,7 @@ ${PREVIEW ? '<meta name="claude:search" content="Preview of mangalkalsarpdosh.co
 <link rel="icon" href="${asset(lang, "favicon.svg")}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${asset(lang, "icon-180.png")}">
 ${PREVIEW ? "" : '<link rel="manifest" href="/site.webmanifest">\n'}${heads.map((f) => `<link rel="preload" href="${asset(lang, `fonts/${f}-normal.woff2`)}" as="font" type="font/woff2" crossorigin>`).join("\n")}
-<link rel="stylesheet" href="${asset(lang, "site.css")}">
+<link rel="stylesheet" href="${asset(lang, "site.css?v=" + VERSION)}">
 ${noindex ? "" : jsonld(p, faq)}
 </head>
 <body class="${p.theme} lang-${lang}">
@@ -243,7 +246,7 @@ ${main}
 ${noindex ? "" : aiBlock(p)}
 <div class="dock"><a class="dock-wa" href="${wa(p.wa)}" rel="nofollow">${icon.wa}WhatsApp</a><a class="dock-call" href="tel:${site.tel}">${icon.call}${u.call}</a><a class="dock-ig" href="${site.instagram}" rel="noopener">${icon.ig}Instagram</a></div>
 <script type="application/json" id="strings">${JSON.stringify(strings).replace(/</g, "\\u003c")}</script>
-<script src="${asset(lang, "app.js")}" defer></script>
+<script src="${asset(lang, "app.js?v=" + VERSION)}" defer></script>
 </body>
 </html>
 `;

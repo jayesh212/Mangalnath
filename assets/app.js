@@ -2,7 +2,7 @@
 (() => {
   const S = JSON.parse(document.getElementById("strings").textContent);
   const L = S.lang === "hi" ? 0 : 1;
-  const base = document.currentScript.src.replace(/app\.js.*$/, "");
+  const [base, version] = document.currentScript.src.split("app.js");
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const wa = (t) => `https://wa.me/${S.phone}?text=${encodeURIComponent(t)}`;
@@ -16,7 +16,7 @@
   /* loading the ephemeris only when someone starts filling the form */
   const script = (f) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = base + f; s.onload = ok; s.onerror = no; document.head.append(s); });
   let engine, cities;
-  const loadEngine = () => (engine ||= Promise.all(["astronomy.min.js", "dosh.js", "kundli.js"].map(script)).catch((e) => { engine = null; throw e; }));
+  const loadEngine = () => (engine ||= Promise.all(["astronomy.min.js", "dosh.js", "kundli.js"].map((f) => script(f + version))).catch((e) => { engine = null; throw e; }));
   const loadCities = () => (cities ||= fetch(base + "cities.txt").then((r) => { if (!r.ok) throw r.status; return r.text(); }).then((t) => t.split("\n").map((l) => { const [n, st, lat, lon, tz, hi] = l.split("|"); return { n, st: (!L && STATES[st]) || st, lat: +lat, lon: +lon, tz: tz || "Asia/Kolkata", hi: hi || "", k: n.toLowerCase() }; })).catch((e) => { cities = null; throw e; }));
 
   /* place picker */

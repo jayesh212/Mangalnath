@@ -18,7 +18,7 @@ for (const f of files) {
   for (const [k, v] of [["title", title], ["description", desc]]) { if (!v) fail(`${f}: no ${k}`); if (seen[k + v]) fail(`${f}: same ${k} as ${seen[k + v]}`); seen[k + v] = f; }
   if (title.length > 72) fail(`${f}: title is ${title.length} characters`);
   if (desc.length > 170) fail(`${f}: description is ${desc.length} characters`);
-  for (const [, u] of h.matchAll(/(?:href|src)="(\/[^"#]*)/g)) if (!exists(u)) fail(`${f}: broken link ${u}`);
+  for (const [, u] of h.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) if (!exists(u)) fail(`${f}: broken link ${u}`);
   for (const [, u] of h.matchAll(/href="#([^"]+)"/g)) if (!h.includes(`id="${u}"`)) fail(`${f}: missing #${u}`);
   for (const [, j] of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(j);
   if (/undefined|\{\{|\*\*|NaN/.test(h)) fail(`${f}: leftover template text`);
