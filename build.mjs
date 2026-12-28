@@ -345,6 +345,8 @@ if (!PREVIEW) {
   write("robots.txt", `# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
   write("CNAME", new URL(site.url).host + "\n");
   write(".nojekyll", "");
+  // Proves to Google Search Console that the site is ours. It must stay online.
+  write(site.google, `google-site-verification: ${site.google}`);
   write("site.webmanifest", JSON.stringify({ name: ui.hi.siteName, short_name: "दोष जाँच", start_url: "/", display: "minimal-ui", background_color: "#FFFDFB", theme_color: "#7A1424", lang: "hi", icons: [{ src: "/assets/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/assets/icon-512.png", sizes: "512x512", type: "image/png" }] }));
   for (const l of LANGS) for (const s of slugs) write(text.file(l, s), text.one(l, s));
   write("llms.txt", text.llms);

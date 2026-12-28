@@ -6,6 +6,7 @@ export const site = {
   tel: "+919981159011",
   phone2: "+91 96697 59011",
   tel2: "+919669759011",
+  google: "google82d71e5c967b59e0.html",
   whatsapp: "919981159011",
   instagram: "https://www.instagram.com/vedic_astro_om_bhardwaj/",
   reels: ["Df9w0HHxert", "DfMFZn8szHB", "DdmPG0QzQJj", "Dc-qIVbzFSa", "Dc9IHxBI2br", "DcYta_NIXI5", "DZKrvDeI-Wy", "DZIFW5NojpP", "DZFwGN7IGTG", "DYyNV_MowAR", "DYueCKIzLRM", "DYn2xiUIk0N"], // the ID in an Instagram reel link

@@ -8,7 +8,7 @@ let bad = 0;
 const fail = (m) => { bad++; console.error("✗ " + m); };
 
 // pages
-const files = ["", "en"].flatMap((d) => fs.readdirSync(path.join("dist", d)).filter((f) => f.endsWith(".html")).map((f) => path.join(d, f)));
+const files = ["", "en"].flatMap((d) => fs.readdirSync(path.join("dist", d)).filter((f) => f.endsWith(".html") && !/^google\w+\.html$/.test(f)).map((f) => path.join(d, f)));
 const exists = (u) => { const p = "dist" + u; return u.endsWith("/") ? fs.existsSync(p + "index.html") : fs.existsSync(p) || fs.existsSync(p + ".html"); };
 const seen = {};
 for (const f of files) {
