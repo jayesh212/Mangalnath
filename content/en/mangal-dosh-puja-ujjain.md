@@ -10,7 +10,7 @@ wa: Pranam Panditji, I want to book a Mangal Dosh Puja at Mangalnath, Ujjain. Pl
 lead: Mangalnath is honoured as the birthplace of Mars, so people come here from across India for Mangal shanti. Pandit Om Bharadwaj reads your kundli first and then performs the puja in your name and gotra.
 facts: Duration | About 2 to 3 hours ;; Best day | Tuesday ;; Samagri | Arranged by Panditji ;; Place | Mangalnath Temple, Ujjain
 icon: mangal
-art: bhat
+art: havan
 ---
 ## Who should do this puja
 

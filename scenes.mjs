@@ -17,7 +17,7 @@ const glow = radial("glow", [[0, "#FFE7A8", 0.95], [0.35, "#FFC766", 0.5], [1, "
 
 /* ---------- frame ---------- */
 // A cusped arch, W by H, with the point at the top. `lobes` scallops on each side.
-function arch(W, H, m, spring, lobes = 4) {
+export function arch(W, H, m, spring, lobes = 4) {
   const cx = W / 2, pts = [];
   for (let i = 0; i <= lobes; i++) { const a = (i / lobes) * Math.PI / 2; pts.push([m + (cx - m) * (1 - Math.cos(a)), spring - (spring - m - 26) * Math.sin(a)]); }
   pts[lobes] = [cx, m];
@@ -29,7 +29,7 @@ function arch(W, H, m, spring, lobes = 4) {
   for (let i = lobes - 1; i > 0; i--) d += cusp([W - pts[i][0], pts[i][1]], [W - pts[i - 1][0], pts[i - 1][1]]);
   return d + `V${H - 11}Z`;
 }
-function framed(W, H, defs, body, shape) {
+export function framed(W, H, defs, body, shape) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${defs}<clipPath id="win"><path d="${shape}"/></clipPath></defs><g clip-path="url(#win)" stroke-linecap="round" stroke-linejoin="round">${body}</g><g fill="none" stroke-linejoin="round"><path d="${shape}" stroke="${C.maroon}" stroke-width="13"/><path d="${shape}" stroke="${C.gold}" stroke-width="8"/><path d="${shape}" stroke="${C.cream}" stroke-width="2" stroke-dasharray="0.1 8" stroke-linecap="round"/></g></svg>\n`;
 }
 
@@ -314,7 +314,7 @@ export function sky() {
 }
 
 /* ---------- small medallions for the cards and page headings ---------- */
-function medallion(body, defs = "", bg = "#FBE6C8") {
+export function medallion(body, defs = "", bg = "#FBE6C8") {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><defs>${glow}${brass}${stoneG}${yoniG}${defs}<clipPath id="c"><circle cx="60" cy="60" r="50"/></clipPath></defs><g fill="${C.gold}" stroke="${C.maroon}" stroke-width=".8">${Array.from({ length: 24 }, (_, i) => `<path transform="rotate(${i * 15} 60 60)" d="M53 9C54 3 58 1 60 1 62 1 66 3 67 9Z"/>`).join("")}</g><circle cx="60" cy="60" r="52" fill="${bg}"/><g clip-path="url(#c)" stroke-linecap="round" stroke-linejoin="round">${body}</g><circle cx="60" cy="60" r="51" fill="none" stroke="${C.maroon}" stroke-width="3.4"/><circle cx="60" cy="60" r="51" fill="none" stroke="${C.gold}" stroke-width="1.4"/></svg>\n`;
 }
 const nightBg = "#5A1020";

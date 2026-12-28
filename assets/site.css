@@ -543,3 +543,6 @@ td:first-child { font-weight: 500; }
 .kundli .bl { stroke: #FFF0CC; stroke-width: 5; stroke-dasharray: 1 9; }
 .dozen .kundli .r, .types .kundli .r { fill: #B3261E; }
 .dozen .kundli .k, .types .kundli .k { fill: #E3B454; }
+
+.photo { margin: 24px 0; max-width: 340px; }
+.photo figcaption { margin-top: 8px; font-size: .95rem; color: var(--ink-soft); }

@@ -7,7 +7,7 @@ theme: kaalsarp
 wa: Pranam Panditji, I want to ask about Kaal Sarp Dosh in my kundli.
 lead: Kaal Sarp Dosh, or Kaal Sarp Yog, forms when all seven planets, the Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn, fall on one side of the line between Rahu and Ketu. If even one planet is on the other side, it is not a full Kaal Sarp.
 icon: naag
-art: naag
+art: naga
 sub: How it forms, signs and shanti
 ---
 {{chart:kaalsarp}}

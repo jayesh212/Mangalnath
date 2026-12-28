@@ -1,4 +1,4 @@
-/* Draws the share images and icons into assets/. Needs Playwright: node scripts/images.cjs */
+/* Draws the share images and icons into assets/. Needs Playwright, and scripts/photos.cjs run first: node scripts/images.cjs */
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 const dir = path.join(__dirname, "../assets"), css = "file://" + dir + "/site.css";
 const T = {
@@ -6,11 +6,10 @@ const T = {
   en: { home: ["Mangal Dosh and Kaal Sarp Dosh", "Free kundli check and puja in Ujjain"], mangal: ["Mangal Dosh", "Check, cancellation and puja at Mangalnath"], kaalsarp: ["Kaal Sarp Dosh", "Check, twelve types and puja in Ujjain"], n: "Pandit Om Bharadwaj" },
 };
 (async () => {
-  const { scenes } = await import("../scenes.mjs");
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } }), tmp = path.join(dir, "_t.html");
   const shot = async (html, file, w, h) => { await p.setViewportSize({ width: w, height: h }); fs.writeFileSync(tmp, `<meta charset=utf-8><link rel=stylesheet href="${css}">${html}`); await p.goto("file://" + tmp); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(dir, file), omitBackground: true }); };
   for (const l of ["hi", "en"]) for (const k of ["home", "mangal", "kaalsarp"]) {
-    const pic = scenes[{ home: "temple", mangal: "bhat", kaalsarp: "naag" }[k]][0]().replace(/width="\d+" height="\d+"/, 'style="width:100%;height:auto"');
+    const pic = `<img src="photos/${{ home: "shivling", mangal: "linga", kaalsarp: "naag" }[k]}.webp" style="width:100%;height:auto">`;
     await shot(`<div lang="${l}" style="width:1200px;height:630px;background:#FFFDFB;border-bottom:18px solid #7A1424;display:grid;grid-template-columns:1fr 510px;gap:34px;align-items:center;padding:0 40px 0 68px"><div><h1 style="font-size:72px;line-height:1.2;margin:0">${T[l][k][0]}</h1><p style="font-size:33px;line-height:1.4;margin:24px 0 38px;color:#5F4F50">${T[l][k][1]}</p><p style="font-size:29px;font-weight:600;margin:0;color:#7A1424">${T[l].n}<br>99811 59011, 96697 59011</p></div>${pic}</div>`, `og-${l}-${k}.png`, 1200, 630);
   }
   const svg = fs.readFileSync(path.join(dir, "favicon.svg"), "utf8");

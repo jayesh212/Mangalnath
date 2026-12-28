@@ -7,7 +7,7 @@ theme: kaalsarp
 wa: Pranam Panditji, I want to ask about doing Kaal Sarp puja in Ujjain.
 lead: Both are Jyotirlinga towns and both have a tradition of Kaal Sarp shanti. Ujjain suits you if you also have Mangal Dosh or are coming from central or north India. If you live near Nashik or Mumbai and your family has always gone to Trimbakeshwar, go there.
 icon: road
-art: ghat
+art: shipra
 sub: Where to do the Kaal Sarp puja
 ---
 ## The two at a glance

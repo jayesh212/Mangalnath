@@ -7,6 +7,7 @@ import { site, ui } from "./content/site.mjs";
 import { home } from "./content/home.mjs";
 import * as art from "./art.mjs";
 import { scenes, medals } from "./scenes.mjs";
+import { photos, medalPhotos, sizes } from "./photos.mjs";
 
 const require = createRequire(import.meta.url);
 const { draw } = require("./assets/kundli.js");
@@ -39,9 +40,12 @@ for (const k in icon) icon[k] = icon[k].replace("<svg ", '<svg class="ic" ');
 const flower = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4c-3-3-2-6.4 0-7.4 2 1 3 4.4 0 7.4ZM12 14.6c-3 3-2 6.4 0 7.4 2-1 3-4.4 0-7.4ZM9.4 12c-3-3-6.4-2-7.4 0 1 2 4.4 3 7.4 0ZM14.6 12c3-3 6.4-2 7.4 0-1 2-4.4 3-7.4 0Z"/></svg>';
 
 /* ---------- pictures ---------- */
-const pic = (lang, k, o = {}) => { const [, w, h] = scenes[k]; return `<img class="pic" src="${asset(lang, `art/${k}.svg`)}" width="${w}" height="${h}" alt="${o.plain ? "" : esc(ui[lang].pics[k])}"${o.first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`; };
-const medal = (lang, k, o = {}) => `<img class="medal" src="${asset(lang, `art/icon-${k}.svg`)}" width="120" height="120" alt=""${o.first ? "" : ' loading="lazy" decoding="async"'}>`;
-const REEL_ART = ["bhat", "naag", "havan", "temple", "kalash", "ghat"];
+const pic = (lang, k, o = {}) => {
+  const [w, h] = photos[k] ? sizes[photos[k][1]] : scenes[k].slice(1), src = photos[k] ? `photos/${k}.webp` : `art/${k}.svg`;
+  return `<img class="pic" src="${asset(lang, src)}" width="${w}" height="${h}" alt="${o.plain ? "" : esc(ui[lang].pics[k])}"${o.first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+};
+const medal = (lang, k, o = {}) => `<img class="medal" src="${asset(lang, medalPhotos[k] ? `photos/icon-${k}.webp` : `art/icon-${k}.svg`)}" width="120" height="120" alt=""${o.first ? "" : ' loading="lazy" decoding="async"'}>`;
+const REEL_ART = ["linga", "naag", "havan", "shivling", "kalash", "ghat"];
 
 /* ---------- small markdown reader ---------- */
 function inline(s, lang) {
@@ -97,6 +101,7 @@ const G = (lang, h) => (lang === "hi" ? h : { "सू": "Su", "चं": "Mo", "�
 const put = (lang, o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.map((x) => G(lang, x))]));
 const buttons = (lang, msg, o = {}) => `<div class="btns"><a class="btn wa" href="${wa(msg)}" rel="nofollow">${icon.wa}${o.label || ui[lang].waAsk}</a><a class="btn call" href="tel:${site.tel}">${icon.call}${site.phone}</a><a class="btn call" href="tel:${site.tel2}">${icon.call}${site.phone2}</a></div>`;
 const widgets = {
+  photo: (p, k) => `<figure class="photo">${pic(p.lang, k)}<figcaption>${ui[p.lang].pics[k]}</figcaption></figure>`,
   cta: (p) => `<div class="ask"><h2>${ui[p.lang].askH}</h2><p>${ui[p.lang].askP}</p>${buttons(p.lang, p.wa)}</div>`,
   chart: (p, kind) => {
     const u = ui[p.lang];
@@ -253,7 +258,7 @@ function inner(p) {
   const toc = r.toc.length > 2 ? `<nav class="toc" aria-label="${u.onPage}"><b>${u.onPage}</b>${r.toc.map(([i, t]) => `<a href="#${i}">${esc(t)}</a>`).join("")}</nav>` : "";
   const side = `<aside class="puja-side">${facts}<div class="side-cta"><p>${u.sideP}</p><div class="btns"><a class="btn wa" href="${wa(p.wa)}" rel="nofollow">${icon.wa}${u.waAsk}</a><a class="btn call" href="tel:${site.tel}">${icon.call}${site.phone}</a><a class="btn call" href="tel:${site.tel2}">${icon.call}${site.phone2}</a></div></div>${toc}</aside>`;
   const near = [...PUJAS, ...ARTICLES].filter((s) => s !== p.slug && (p.theme === "both" || pages[lang][s].theme === p.theme || pages[lang][s].theme === "both")).slice(0, 9);
-  const main = `<section class="puja-hero"><div class="wrap puja-hero-in"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="${href(lang, lang, "index")}">${u.home}</a><span aria-hidden="true">/</span><span>${p.crumb}</span></nav>${medal(lang, p.icon, { first: true })}${h1(p.h1, p.sub)}<p class="hero-lede">${inline(p.lead, lang)}</p>${plain || p.tool ? "" : three(lang, p.wa)}</div><div class="hero-side">${pic(lang, p.art || "sky", { first: true })}</div></div></section>
+  const main = `<section class="puja-hero"><div class="wrap puja-hero-in"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="${href(lang, lang, "index")}">${u.home}</a><span aria-hidden="true">/</span><span>${p.crumb}</span></nav>${medal(lang, p.icon, { first: true })}${h1(p.h1, p.sub)}<p class="hero-lede">${inline(p.lead, lang)}</p>${plain || p.tool ? "" : three(lang, p.wa)}</div><div class="hero-side">${pic(lang, p.art || "kalash", { first: true })}</div></div></section>
 <div class="wrap puja-layout"><article class="puja-main">${r.html}</article>${side}</div>
 <section class="others"><div class="wrap"><h2>${u.otherPujas}</h2>${chips(lang, near)}</div></section>`;
   return shell(p, main, r.faq);
@@ -266,18 +271,18 @@ function homePage(lang) {
   const days = events().filter((e, i, a) => a.findIndex((x) => x.d === e.d) === i);
   const leaf = (e) => { const [y, m, d] = e.d.split("-").map(Number); return `<li data-date="${e.d}"><a href="${l("puja-dates#" + (e.k === "m" ? "mangal" : "kaalsarp"))}"><time datetime="${e.d}"><span class="d">${d}</span><span class="m">${MONTHS[lang][m - 1]} ${y}, ${DAYS[lang][dow(e.d)]}</span></time><b>${e.name[lang].split(/[,，]/)[0]}</b>${P[e.k === "m" ? "mangal-dosh-puja-ujjain" : "kaal-sarp-dosh-puja-ujjain"].crumb}</a></li>`; };
   const dosh = (d, picture) => `<div class="dosh"><div><h2>${d.h}</h2><p>${d.p}</p><h3>${d.listH}</h3><ul class="ticks">${d.list.map((x) => `<li>${x}</li>`).join("")}</ul><p class="dosh-note">${d.note}</p><p class="dosh-links">${d.links.map(([s, t]) => `<a href="${l(s)}">${t}</a>`).join("")}</p></div><div class="dosh-art">${picture}</div></div>`;
-  const main = `<section class="hero"><div class="wrap hero-in"><div><p class="hero-place">${h.place}</p>${h1(h.h1, h.sub)}<p class="hero-lede">${h.lead}</p>${three(lang, h.wa)}<p class="hero-phone">${u.call}: <a href="tel:${site.tel}">${site.phone}</a>, <a href="tel:${site.tel2}">${site.phone2}</a></p><a class="hero-check" href="#check">${h.checkLink}</a></div><div class="hero-art">${pic(lang, "temple", { first: true })}</div></div></section>
+  const main = `<section class="hero"><div class="wrap hero-in"><div><p class="hero-place">${h.place}</p>${h1(h.h1, h.sub)}<p class="hero-lede">${h.lead}</p>${three(lang, h.wa)}<p class="hero-phone">${u.call}: <a href="tel:${site.tel}">${site.phone}</a>, <a href="tel:${site.tel2}">${site.phone2}</a></p><a class="hero-check" href="#check">${h.checkLink}</a></div><div class="hero-art">${pic(lang, "shivling", { first: true })}</div></div></section>
 <section class="trust"><ul class="wrap trust-list">${h.trust.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ul></section>
 <section class="band" id="check"><div class="wrap">${head(h.checkH, h.checkP)}${checker(lang, "both")}</div></section>
 <section class="band band-sandal" id="pujas"><div class="wrap">${head(h.pujasH, h.pujasP)}<ul class="puja-grid">${h.pujas.map(([s, t]) => `<li class="puja-card">${medal(lang, P[s].icon)}<a class="puja-link" href="${l(s)}"><span class="puja-hi">${P[s].h1}</span></a><p class="puja-line">${t}</p><p class="puja-meta">${P[s].facts.split(" ;; ")[0].split(" | ")[1]}</p><div class="puja-actions"><a href="${l(s)}">${h.more}</a><a class="puja-wa" href="${wa(P[s].wa)}" rel="nofollow">${icon.wa}WhatsApp</a></div></li>`).join("")}</ul></div></section>
-<section class="band"><div class="wrap">${dosh(h.m, pic(lang, "bhat"))}${dosh(h.k, pic(lang, "naag"))}</div></section>
+<section class="band"><div class="wrap">${dosh(h.m, pic(lang, "linga"))}${dosh(h.k, pic(lang, "naag"))}</div></section>
 <section class="band band-sandal"><div class="wrap">${head(h.whichH, h.whichP)}<div class="which"><table class="stack"><thead><tr>${h.whichHead.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${h.which.map(([a, s]) => `<tr><td>${a}</td><td><a href="${l(s)}">${P[s].crumb}</a></td></tr>`).join("")}</tbody></table></div></div></section>
 <section class="band"><div class="wrap steps-wrap"><div>${head(h.stepsH)}<ol class="steps four">${h.steps.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join("")}</ol></div><div class="steps-art">${pic(lang, "havan")}</div></div></section>
 <section class="band band-sandal"><div class="wrap">${head(h.datesH, h.datesP)}<ul class="leaves" data-upcoming="6">${days.map(leaf).join("")}</ul><p class="go"><a href="${l("puja-dates")}">${h.datesAll}</a></p></div></section>
 <section class="band"><div class="wrap">${head(h.typesH, h.typesP)}<ul class="dozen">${types.map((t, i) => { const r = i + 1, k = ((i + 6) % 12) + 1; return `<li><a href="${l("kaal-sarp-dosh-types#" + t.slug)}">${draw({ label: "", rahu: r, ketu: k })}<span><b>${t[lang]}</b>${u.typeWhere(r, k).split(",")[0]}</span></a></li>`; }).join("")}</ul></div></section>
 <section class="band band-sandal"><div class="wrap about"><div class="about-pic">${pic(lang, "kalash")}</div><div>${art.lotus}<h2>${h.panditH}</h2>${h.pandit.map((x) => `<p>${x}</p>`).join("")}<p class="about-links"><a class="text-link" href="${l("about")}">${h.panditBtn}</a><a class="text-link" href="tel:${site.tel}">${icon.call}${site.phone}</a><a class="text-link" href="tel:${site.tel2}">${icon.call}${site.phone2}</a><a class="text-link" href="${site.instagram}" rel="noopener">${icon.ig}@vedic_astro_om_bhardwaj</a></p></div></div></section>
 <section class="band"><div class="wrap"><div class="reels-head">${head(h.reelsH, h.reelsP)}<div class="reels-actions"><a class="text-link" href="${l("videos")}">${h.reelsAll}</a><a class="btn ghost sm" href="${site.instagram}" rel="noopener">${icon.ig}${h.reelsFollow}</a></div></div>${widgets.reels(p, 3)}</div></section>
-<section class="band band-maroon"><div class="wrap away"><div class="away-art">${pic(lang, "lamp", { plain: true })}</div><div><h2>${h.awayH}</h2><p>${h.awayP}</p><a class="btn wa" href="${wa(h.awayWa)}" rel="nofollow">${icon.wa}${u.waAsk}</a></div></div></section>
+<section class="band band-maroon"><div class="wrap away"><div class="away-art">${pic(lang, "diya", { plain: true })}</div><div><h2>${h.awayH}</h2><p>${h.awayP}</p><a class="btn wa" href="${wa(h.awayWa)}" rel="nofollow">${icon.wa}${u.waAsk}</a></div></div></section>
 <section class="band"><div class="wrap">${head(h.readH)}<ul class="guides">${h.read.map(([s, d]) => `<li><a href="${l(s)}">${medal(lang, P[s].icon)}<span><b>${P[s].crumb}</b>${d}</span></a></li>`).join("")}</ul></div></section>
 <section class="band band-sandal"><div class="wrap faq-wrap">${head(h.faqH, "", " center")}${h.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${inline(a, lang)}</p></details>`).join("")}</div></section>
 <section class="band"><div class="wrap visit"><div>${head(h.visitH)}<p>${h.visitP}</p><p class="visit-links">${h.visitLinks.map(([s, t]) => `<a class="text-link" href="${l(s)}">${t}</a>`).join("")}<a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Mangalnath+Temple+Ujjain" rel="noopener">${h.map}</a></p><div class="visit-card"><p class="visit-card-h">${h.cardH}</p><p class="visit-phone"><a href="tel:${site.tel}">${site.phone}</a><br><a href="tel:${site.tel2}">${site.phone2}</a></p><p class="muted">${h.cardP}</p>${three(lang, h.wa)}</div></div><div class="visit-art">${pic(lang, "ghat")}</div></div></section>`;
@@ -297,8 +302,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "en"), { recursive: true });
 fs.cpSync("assets", path.join(OUT, "assets"), { recursive: true });
 fs.mkdirSync(path.join(OUT, "assets/art"), { recursive: true });
-for (const k in scenes) fs.writeFileSync(path.join(OUT, `assets/art/${k}.svg`), scenes[k][0]());
-for (const k in medals) fs.writeFileSync(path.join(OUT, `assets/art/icon-${k}.svg`), medals[k]());
+for (const k of ["temple"]) fs.writeFileSync(path.join(OUT, `assets/art/${k}.svg`), scenes[k][0]());
+for (const k in medals) if (!medalPhotos[k]) fs.writeFileSync(path.join(OUT, `assets/art/icon-${k}.svg`), medals[k]());
 const write = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 for (const lang of LANGS) for (const s of slugs) write(`${lang === "en" ? "en/" : ""}${s}.html`, s === "index" ? homePage(lang) : inner(pages[lang][s]));
 

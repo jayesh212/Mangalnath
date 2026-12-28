@@ -7,8 +7,10 @@ Plain HTML, CSS and JavaScript, built by one Node script with no dependencies. H
 - Pages: `content/hi/*.md` and `content/en/*.md`. A page needs both languages.
 - Home page: `content/home.mjs`. Menus, phone, Instagram and the list of reels: `content/site.mjs`.
 - In a page, `+ item` lists samagri, `> name | mantra | use` makes a mantra card, and `1.` lists become the vidhi timeline.
-- Pictures: `scenes.mjs` paints the large scenes and round medallions, which the build writes to `assets/art/`. `art.mjs` has the
-  small line icons. After changing a picture or the site icon, run `node scripts/images.cjs` for the share images.
+- Photos: `photos.mjs` lists each photo, its Pexels number and its crop. Originals are in `photos/`. `node scripts/photos.cjs`
+  frames them into `assets/photos/`; then run `node scripts/images.cjs` for the share images. Use only photos whose licence
+  allows business use, or Pandit Ji's own. `scenes.mjs` has the frames and the few drawings still used (Mangalnath temple,
+  kundli). `art.mjs` has the small line icons.
 - The twelve Kaal Sarp types: `content/types.json`.
 - Colours and layout: `assets/site.css`, in the maroon and white style of mangalpujari.com.
 

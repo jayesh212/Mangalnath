@@ -6,7 +6,7 @@ sub: Instagram @vedic_astro_om_bhardwaj
 crumb: वीडियो
 theme: both
 icon: temple
-art: ghat
+art: aarti
 wa: प्रणाम पंडित जी, मैंने आपके वीडियो देखे। मुझे पूजा के बारे में पूछना है।
 lead: पूजा तय करने से पहले पंडित जी का काम देख लें। वीडियो चलाने के लिए उस पर दबाएँ।
 ---

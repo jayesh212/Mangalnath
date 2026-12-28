@@ -6,7 +6,7 @@ sub: Shanti for Mars and Rahu together, in Ujjain
 crumb: Angarak Dosh Puja
 theme: mangal
 icon: fire
-art: havan
+art: fire
 service: Angarak Dosh Shanti Puja
 wa: Pranam Panditji, I want to ask about Angarak Dosh Shanti Puja.
 lead: Angarak Yog forms when Mars and Rahu sit in the same sign of a kundli. Angarak means a burning coal. The shanti includes puja, jaap and havan for both.

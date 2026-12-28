@@ -6,7 +6,7 @@ sub: Mangalnath Temple, Ujjain
 crumb: Mangal Bhat Puja
 theme: mangal
 icon: bhat
-art: bhat
+art: flowers
 service: Mangal Bhat Puja
 wa: Pranam Panditji, I want to do a Mangal Bhat Puja at Mangalnath. Please tell me the date and dakshina.
 lead: The Shivling at Mangalnath is dressed in cooked rice, called bhat. It is the puja this temple is best known for, and it is done to cool the fierce side of Mars.

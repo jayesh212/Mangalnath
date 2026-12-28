@@ -6,7 +6,7 @@ sub: A rite before marriage for a strong manglik yog
 crumb: Kumbh and Ark Vivah
 theme: mangal
 icon: kumbh
-art: kalash
+art: kumbh
 service: Kumbh Vivah and Ark Vivah
 wa: Pranam Panditji, I want to ask about Kumbh Vivah / Ark Vivah.
 lead: A symbolic rite before the real wedding. A bride is married to a clay pot (kumbh) or an image of Lord Vishnu, and a groom to the ark plant. Not every manglik is advised to do it.
@@ -33,6 +33,8 @@ Don't do this only because someone said "manglik". [Look at the cancellations](m
 5. **Visarjan:** the pot is immersed. The bride bathes and puts on new clothes.
 
 ## What is different in Ark Vivah
+
+{{photo:ark}}
 
 The groom is married to an ark plant, which belongs to Surya. A Surya puja is added and the rite is usually done near the plant. The rest is almost the same.
 

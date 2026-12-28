@@ -6,7 +6,7 @@ sub: Instagram @vedic_astro_om_bhardwaj
 crumb: Videos
 theme: both
 icon: temple
-art: ghat
+art: aarti
 wa: Pranam Panditji, I watched your videos. I want to ask about a puja.
 lead: See Panditji's work before you fix a puja. Press a video to play it.
 ---

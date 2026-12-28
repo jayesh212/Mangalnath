@@ -6,7 +6,7 @@ sub: For dasha, transit and conjunction, in Ujjain
 crumb: Rahu-Ketu Shanti
 theme: kaalsarp
 icon: rahu
-art: sky
+art: eclipse
 service: Rahu-Ketu Shanti Puja
 wa: Pranam Panditji, I want to ask about Rahu-Ketu Shanti Puja.
 lead: Even without Kaal Sarp, a Rahu or Ketu period can be hard. This puja uses jaap, daan and havan for the two shadow planets, for one or both as the kundli needs.
