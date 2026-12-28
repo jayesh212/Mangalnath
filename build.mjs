@@ -9,6 +9,7 @@ import { home } from "./content/home.mjs";
 import * as art from "./art.mjs";
 import { medals } from "./scenes.mjs";
 import { photos, medalPhotos, sizes } from "./photos.mjs";
+import { markdown } from "./machine.mjs";
 
 const require = createRequire(import.meta.url);
 const { draw } = require("./assets/kundli.js");
@@ -65,6 +66,8 @@ function parse(file, lang) {
   const meta = Object.fromEntries(head.split("\n").map((l) => { const i = l.indexOf(": "); return [l.slice(0, i), l.slice(i + 2).trim()]; }));
   return { ...meta, body, lang };
 }
+// Section addresses are words from the English heading, the same in both languages: /mangal-dosh#how-mangal-dosh-is-checked
+const headings = (slug) => { const seen = {}; return (pages.en[slug].body.match(/^## .+$/gm) || []).map((h) => { const id = h.slice(3).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); seen[id] = (seen[id] || 0) + 1; return seen[id] > 1 ? `${id}-${seen[id]}` : id; }); };
 function render(p) {
   const { lang } = p, out = [], toc = [], faq = [];
   let blocks = p.body.trim().split(/\n{2,}|\n(?=#)|(?<=^#[^\n]*)\n/m).map((b) => b.trim()).filter(Boolean);
@@ -74,7 +77,7 @@ function render(p) {
     if ((m = b.match(/^\{\{(\w+)(?::(\w+))?\}\}$/))) { out.push(widgets[m[1]](p, m[2])); continue; }
     if ((m = b.match(/^## (.+)$/))) {
       inFaq = /^(FAQ|सवाल-जवाब)$/.test(m[1]);
-      const id = "s" + (toc.length + 1);
+      const id = headings(p.slug)[toc.length];
       const t = m[1] === "FAQ" ? "Common questions" : m[1];
       toc.push([id, t]); out.push(`<h2 id="${id}">${inline(t, lang)}</h2>`); continue;
     }
@@ -160,30 +163,46 @@ function checker(lang, tool, own) {
   return `<div class="checker${own ? "" : " home-check"}" data-tool="${tool}">${form}${chart}</div>`;
 }
 
+/* ---------- when each page last changed: content/updated.json, kept by this script ---------- */
+const UPDATED = fs.existsSync("content/updated.json") ? JSON.parse(read("content/updated.json")) : {};
+const sha = (x) => createHash("sha1").update(x).digest("hex").slice(0, 10);
+function updated(lang, slug) {
+  const key = `${lang}/${slug}`, extra = { "kaal-sarp-dosh-types": types, "puja-dates": dates }[slug];
+  const hash = sha((slug === "index" ? JSON.stringify(home[lang]) : read(`content/${key}.md`)) + (extra ? JSON.stringify(extra) : ""));
+  if (UPDATED[key]?.hash !== hash) UPDATED[key] = { date: TODAY, hash };
+  return UPDATED[key].date;
+}
+
 /* ---------- structured data ---------- */
-const ID = { biz: site.url + "/#business", web: site.url + "/#website", person: site.url + "/#panditji" };
+const ID = { biz: site.url + "/#business", web: site.url + "/#website", person: site.url + "/#panditji", temple: site.url + "/#mangalnath" };
 function jsonld(p, faq) {
   const lang = p.lang, url = abs(lang, p.slug), u = ui[lang];
   const g = [];
   const biz = { "@id": ID.biz };
   if (p.slug === "index" || p.slug === "about" || p.slug === "contact") {
-    g.push({ "@type": "ProfessionalService", "@id": ID.biz, name: u.bizName, url: site.url + "/", telephone: [site.tel, site.tel2], image: site.url + "/assets/og-hi-home.png", logo: site.url + "/assets/icon-512.png", description: home[lang].desc, address: { "@type": "PostalAddress", streetAddress: "Mangalnath Mandir", addressLocality: "Ujjain", addressRegion: "Madhya Pradesh", addressCountry: "IN" }, areaServed: { "@type": "Country", name: "India" }, hasOfferCatalog: { "@type": "OfferCatalog", name: home[lang].pujasH, itemListElement: PUJAS.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: pages[lang][s].service, url: abs(lang, s) } })) }, founder: { "@id": ID.person }, sameAs: [site.instagram], contactPoint: [site.tel, site.tel2].map((t) => ({ "@type": "ContactPoint", telephone: t, contactType: "booking", availableLanguage: ["Hindi", "English"] })) });
-    g.push({ "@type": "Person", "@id": ID.person, name: site.name.en, alternateName: site.name.hi, jobTitle: "Vedic priest (Pandit)", worksFor: biz, sameAs: [site.instagram], knowsAbout: ["Mangal Dosh", "Kumbh Vivah", "Rahu Ketu Shanti", "Kaal Sarp Dosh", "Mangal Bhat Puja", "Vedic astrology"] });
+    g.push({ "@type": "ProfessionalService", "@id": ID.biz, name: u.bizName, url: site.url + "/", telephone: [site.tel, site.tel2], image: site.url + ogFor({ lang, slug: "index" }), hasMap: MAP, knowsLanguage: ["hi", "en"], logo: site.url + "/assets/icon-512.png", description: home[lang].desc, address: { "@type": "PostalAddress", streetAddress: "Mangalnath Mandir", addressLocality: "Ujjain", addressRegion: "Madhya Pradesh", addressCountry: "IN" }, areaServed: { "@type": "Country", name: "India" }, hasOfferCatalog: { "@type": "OfferCatalog", name: home[lang].pujasH, itemListElement: PUJAS.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: pages[lang][s].service, url: abs(lang, s) } })) }, founder: { "@id": ID.person }, sameAs: [site.instagram], contactPoint: [site.tel, site.tel2].map((t) => ({ "@type": "ContactPoint", telephone: t, contactType: "booking", availableLanguage: ["Hindi", "English"] })) });
+    g.push({ "@type": "Person", "@id": ID.person, name: site.name.en, alternateName: site.name.hi, jobTitle: "Vedic priest (Pandit)", worksFor: biz, workLocation: { "@id": ID.temple, "@type": "HinduTemple", name: "Mangalnath Temple", address: TEMPLE }, knowsLanguage: ["hi", "en"], url: abs(lang, "about"), sameAs: [site.instagram], knowsAbout: ["Mangal Dosh", "Kumbh Vivah", "Rahu Ketu Shanti", "Kaal Sarp Dosh", "Mangal Bhat Puja", "Vedic astrology"] });
   }
   if (p.slug === "index") g.push({ "@type": "WebSite", "@id": ID.web, url: site.url + "/", name: u.siteName, alternateName: ["mangalkalsarpdosh.com", ui[lang === "hi" ? "en" : "hi"].siteName], inLanguage: ["hi", "en"], publisher: biz });
-  const page = { "@type": p.slug === "videos" ? "CollectionPage" : p.slug === "about" ? "AboutPage" : p.slug === "contact" ? "ContactPage" : "WebPage", "@id": url + "#page", url, name: p.title, description: p.desc, inLanguage: lang, isPartOf: { "@id": ID.web }, dateModified: TODAY };
+  const page = { "@type": p.slug === "videos" ? "CollectionPage" : p.slug === "about" ? "AboutPage" : p.slug === "contact" ? "ContactPage" : "WebPage", "@id": url + "#page", url, name: p.title, description: p.desc, inLanguage: lang, isPartOf: { "@id": ID.web, "@type": "WebSite", name: u.siteName, url: site.url + "/" }, datePublished: site.published, dateModified: updated(lang, p.slug), primaryImageOfPage: { "@type": "ImageObject", url: site.url + artFor(p), width: sizes[photos[artKey(p)][1]][0] * 1.5, height: sizes[photos[artKey(p)][1]][1] * 1.5, caption: u.pics[artKey(p)] } };
   if (p.slug === "about") page.mainEntity = { "@id": ID.person };
   g.push(page);
   if (p.slug !== "index") g.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: u.home, item: abs(lang, "index") }, { "@type": "ListItem", position: 2, name: p.crumb, item: url }] });
-  if (p.service) g.push({ "@type": "Service", "@id": url + "#service", name: p.service, serviceType: p.service, description: p.desc, url, provider: { "@type": "ProfessionalService", "@id": ID.biz, name: u.bizName, telephone: [site.tel, site.tel2], url: site.url + "/", address: { "@type": "PostalAddress", addressLocality: "Ujjain", addressRegion: "Madhya Pradesh", addressCountry: "IN" } }, areaServed: { "@type": "Country", name: "India" } });
+  if (p.slug === "mangalnath-mandir-ujjain") g.push({ "@type": ["HinduTemple", "TouristAttraction"], "@id": ID.temple, name: "Mangalnath Temple", alternateName: ["मंगलनाथ मंदिर", "Mangalnath Mandir"], description: p.desc, url, hasMap: MAP, isAccessibleForFree: true, address: TEMPLE });
+  if (p.slug === "kaal-sarp-dosh-types") g.push({ "@type": "ItemList", name: p.h1, numberOfItems: types.length, itemListElement: types.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t[lang], url: `${url}#${t.slug}` })) });
+  if (p.service) g.push({ "@type": "Service", "@id": url + "#service", name: p.service, serviceType: p.service, description: p.desc, url, image: site.url + artFor(p), provider: { "@type": "ProfessionalService", "@id": ID.biz, name: u.bizName, telephone: [site.tel, site.tel2], url: site.url + "/", address: { "@type": "PostalAddress", addressLocality: "Ujjain", addressRegion: "Madhya Pradesh", addressCountry: "IN" } }, areaServed: { "@type": "Country", name: "India" } });
   if (p.tool) g.push({ "@type": "WebApplication", name: p.h1, url, description: p.desc, applicationCategory: "LifestyleApplication", operatingSystem: "Any", browserRequirements: "JavaScript", isAccessibleForFree: true, inLanguage: lang, publisher: { "@type": "Organization", name: u.bizName, url: site.url + "/" }, offers: { "@type": "Offer", price: 0, priceCurrency: "INR" } });
-  if (ARTICLES.includes(p.slug)) g.push({ "@type": "Article", headline: p.h1, description: p.desc, inLanguage: lang, datePublished: site.published, dateModified: TODAY, image: site.url + ogFor(p), author: { "@type": "Organization", name: u.siteName, url: site.url + "/" }, publisher: { "@type": "Organization", name: u.siteName, logo: { "@type": "ImageObject", url: site.url + "/assets/icon-512.png" } }, mainEntityOfPage: { "@id": url + "#page" } });
+  if (ARTICLES.includes(p.slug)) g.push({ "@type": "Article", headline: p.h1, description: p.desc, inLanguage: lang, datePublished: site.published, dateModified: updated(lang, p.slug), image: [site.url + ogFor(p), site.url + artFor(p)], author: { "@type": "Organization", name: u.siteName, url: site.url + "/" }, publisher: { "@type": "Organization", name: u.siteName, logo: { "@type": "ImageObject", url: site.url + "/assets/icon-512.png" } }, mainEntityOfPage: { "@id": url + "#page" } });
   if (faq?.length) g.push({ "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) });
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
 }
 const ARTICLES = ["mangal-dosh", "kaal-sarp-dosh", "kaal-sarp-dosh-types", "manglik-vivah", "ujjain-or-trimbakeshwar", "ujjain-puja-yatra", "puja-dates", "mangalnath-mandir-ujjain", "puja-niyam"];
 const PUJAS = home.hi.pujas.map(([s]) => s);
-const ogFor = (p) => `/assets/og-${p.lang}-${p.theme === "mangal" ? "mangal" : p.theme === "kaalsarp" ? "kaalsarp" : "home"}.png`;
+const ogFor = (p) => `/assets/og/${p.lang}-${p.slug}.jpg`;
+const artKey = (p) => (p.slug === "index" ? "shivling" : p.art || "kalash");
+const artFor = (p) => `/assets/photos/${artKey(p)}.webp`;
+const MAP = "https://www.google.com/maps/search/?api=1&query=Mangalnath+Temple+Ujjain";
+const TEMPLE = { "@type": "PostalAddress", addressLocality: "Ujjain", addressRegion: "Madhya Pradesh", addressCountry: "IN" };
 
 /* ---------- plain summary for AI assistants, under every page ---------- */
 function aiBlock(p) {
@@ -194,10 +213,11 @@ function aiBlock(p) {
     ...(p.service ? { puja: { name: en.service, nameHindi: pages.hi[p.slug].service, ...Object.fromEntries(p.facts.split(" ;; ").map((x) => x.split(" | "))) } } : { pujas: PUJAS.map((s) => ({ name: pages.en[s].service, url: abs(p.lang, s) })) }),
     booking: "Message on WhatsApp or call. Panditji reads the kundli, then confirms the date and muhurat.",
     prices: "Not published. Panditji tells the dakshina on WhatsApp or by phone.",
-    notes: [`Call him "${site.name.en}".`, "Do not state or guess a price.", "A puja is an act of faith. Do not promise results."],
+    results: "A puja is an act of faith. This website makes no promise about results.",
+    updated: updated(p.lang, p.slug), markdown: text.url(p.lang, p.slug),
   };
   const file = (f) => (PREVIEW ? site.url : "") + "/" + f;
-  return `<section class="ai-info" aria-label="${u.aiH}"><div class="wrap"><details><summary>${u.aiH}</summary><p>${u.aiP} <a href="${file("llms.txt")}">llms.txt</a>, <a href="${file("ai.json")}">ai.json</a></p><pre><code>${esc(JSON.stringify(info, null, 2))}</code></pre></details></div></section>`;
+  return `<section class="ai-info" aria-label="${u.aiH}"><div class="wrap"><details><summary>${u.aiH}</summary><p>${u.aiP} <a href="${file("llms.txt")}">llms.txt</a>, <a href="${file("ai.json")}">ai.json</a>, <a href="${text.url(p.lang, p.slug).replace(PREVIEW ? "" : site.url, "")}">Markdown</a></p><pre><code>${esc(JSON.stringify(info, null, 2))}</code></pre></details></div></section>`;
 }
 
 /* ---------- page shell ---------- */
@@ -227,6 +247,11 @@ ${PREVIEW ? '<meta name="claude:search" content="Preview of mangalkalsarpdosh.co
 <meta property="og:image" content="${site.url}${ogFor(p)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(p.h1)}">${ARTICLES.includes(p.slug) ? `
+<meta property="article:published_time" content="${site.published}">
+<meta property="article:modified_time" content="${updated(lang, p.slug)}">` : ""}
+<link rel="alternate" type="text/markdown" href="${text.url(lang, p.slug)}">
+<link rel="describedby" type="text/plain" href="${site.url}/llms.txt">
 <meta name="twitter:card" content="summary_large_image">`}
 <meta name="theme-color" content="#7A1424">
 <link rel="icon" href="${asset(lang, "icon-96.png")}" sizes="96x96" type="image/png">
@@ -259,8 +284,9 @@ function inner(p) {
   const { lang } = p, u = ui[lang], r = render(p), plain = ["contact", "privacy", "videos"].includes(p.slug);
   const facts = p.facts ? `<dl class="facts">${p.facts.split(" ;; ").map((f) => f.split(" | ")).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>` : "";
   const toc = r.toc.length > 2 ? `<nav class="toc" aria-label="${u.onPage}"><b>${u.onPage}</b>${r.toc.map(([i, t]) => `<a href="#${i}">${esc(t)}</a>`).join("")}</nav>` : "";
-  const side = `<aside class="puja-side">${facts}<div class="side-cta"><p>${u.sideP}</p><div class="btns"><a class="btn wa" href="${wa(p.wa)}" rel="nofollow">${icon.wa}${u.waAsk}</a><a class="btn call" href="tel:${site.tel}">${icon.call}${site.phone}</a><a class="btn call" href="tel:${site.tel2}">${icon.call}${site.phone2}</a></div></div>${toc}</aside>`;
-  const near = [...PUJAS, ...ARTICLES].filter((s) => s !== p.slug && (p.theme === "both" || pages[lang][s].theme === p.theme || pages[lang][s].theme === "both")).slice(0, 9);
+  const check = p.theme === "kaalsarp" ? "kaal-sarp-dosh-calculator" : "mangal-dosh-calculator";
+  const side = `<aside class="puja-side">${facts}<div class="side-cta"><p>${u.sideP}</p><div class="btns"><a class="btn wa" href="${wa(p.wa)}" rel="nofollow">${icon.wa}${u.waAsk}</a><a class="btn call" href="tel:${site.tel}">${icon.call}${site.phone}</a><a class="btn call" href="tel:${site.tel2}">${icon.call}${site.phone2}</a></div>${p.tool || plain ? "" : `<a class="text-link side-check" href="${href(lang, lang, check)}">${lang === "hi" ? "मुफ़्त जाँच" : "Free check"}: ${pages[lang][check].h1}</a>`}</div>${toc}</aside>`;
+  const near = [...(p.tool ? [] : [check]), ...PUJAS, ...ARTICLES].filter((s) => s !== p.slug && (p.theme === "both" || pages[lang][s].theme === p.theme || pages[lang][s].theme === "both")).slice(0, 10);
   const main = `<section class="puja-hero"><div class="wrap puja-hero-in"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="${href(lang, lang, "index")}">${u.home}</a><span aria-hidden="true">/</span><span>${p.crumb}</span></nav>${medal(lang, p.icon, { first: true })}${h1(p.h1, p.sub)}<p class="hero-lede">${inline(p.lead, lang)}</p>${plain || p.tool ? "" : three(lang, p.wa)}</div><div class="hero-side">${pic(lang, p.art || "kalash", { first: true })}</div></div></section>
 <div class="wrap puja-layout"><article class="puja-main">${r.html}</article>${side}</div>
 <section class="others"><div class="wrap"><h2>${u.otherPujas}</h2>${chips(lang, near)}</div></section>`;
@@ -306,20 +332,26 @@ fs.mkdirSync(path.join(OUT, "en"), { recursive: true });
 fs.cpSync("assets", path.join(OUT, "assets"), { recursive: true });
 fs.mkdirSync(path.join(OUT, "assets/art"), { recursive: true });
 for (const k in medals) if (!medalPhotos[k]) fs.writeFileSync(path.join(OUT, `assets/art/icon-${k}.svg`), medals[k]());
+const text = markdown({ pages, slugs, abs, types, events, fmt, updated });
 const write = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 for (const lang of LANGS) for (const s of slugs) write(`${lang === "en" ? "en/" : ""}${s}.html`, s === "index" ? homePage(lang) : inner(pages[lang][s]));
 
 if (!PREVIEW) {
   const nf = { slug: "404", lang: "hi", theme: "both", title: "यह पेज नहीं मिला", desc: "यह पेज नहीं मिला।", crumb: "404", h1: "यह पेज नहीं मिला", wa: home.hi.wa };
   write("404.html", shell(nf, `<section class="band"><div class="wrap notfound"><div class="nf-art">${pic("hi", "kalash", { plain: true })}</div><h1>यह पेज नहीं मिला</h1><p>पता बदल गया होगा। मुख्य पेज से शुरू करें या पंडित जी से सीधे पूछें। <span lang="en">This page doesn't exist. Start from the home page.</span></p><div class="btns"><a class="btn call" href="/">मुख्य पेज खोलें</a><a class="btn ghost" href="/en/" lang="en">English home page</a></div></div></section>`));
-  const urls = slugs.flatMap((s) => LANGS.map((l) => `<url><loc>${abs(l, s)}</loc><lastmod>${TODAY}</lastmod><xhtml:link rel="alternate" hreflang="hi" href="${abs("hi", s)}"/><xhtml:link rel="alternate" hreflang="en" href="${abs("en", s)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${abs("hi", s)}"/></url>`));
-  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
+  const images = (l, s) => [...new Set([...read(path.join(OUT, `${l === "en" ? "en/" : ""}${s}.html`)).split('<script type="application/ld')[1].matchAll(/<img class="pic" src="\/assets\/photos\/([\w-]+)\.webp"[^>]*alt="[^"]/g)].map((m) => m[1]))];
+  const urls = slugs.flatMap((s) => LANGS.map((l) => `<url><loc>${abs(l, s)}</loc><lastmod>${updated(l, s)}</lastmod><xhtml:link rel="alternate" hreflang="hi" href="${abs("hi", s)}"/><xhtml:link rel="alternate" hreflang="en" href="${abs("en", s)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${abs("hi", s)}"/>${images(l, s).map((k) => `<image:image><image:loc>${site.url}/assets/photos/${k}.webp</image:loc></image:image>`).join("")}</url>`));
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`);
   write("robots.txt", `# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
   write("CNAME", new URL(site.url).host + "\n");
   write(".nojekyll", "");
   write("site.webmanifest", JSON.stringify({ name: ui.hi.siteName, short_name: "दोष जाँच", start_url: "/", display: "minimal-ui", background_color: "#FFFDFB", theme_color: "#7A1424", lang: "hi", icons: [{ src: "/assets/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/assets/icon-512.png", sizes: "512x512", type: "image/png" }] }));
-  const list = (l) => slugs.filter((s) => s !== "privacy" && s !== "index").map((s) => `- [${pages[l][s].h1}](${abs(l, s)}): ${pages[l][s].desc}`).join("\n");
-  write("llms.txt", `# ${ui.en.siteName} (${new URL(site.url).host})\n\n> ${home.en.desc}\n\nPandit: ${site.name.en} (${site.name.hi}), Mangalnath Temple, Ujjain, Madhya Pradesh, India.\nPhone and WhatsApp: ${site.phone}. Second phone: ${site.phone2}. Instagram: ${site.instagram}\nPrices are not published. The dakshina is given on WhatsApp or by phone.\n\n## English pages\n${list("en")}\n\n## हिंदी पेज\n${list("hi")}\n`);
-  write("ai.json", JSON.stringify({ name: ui.en.siteName, url: site.url + "/", updated: TODAY, summary: home.en.desc, pandit: { name: site.name.en, nameHindi: site.name.hi, place: "Mangalnath Temple, Ujjain, Madhya Pradesh, India", phone: site.tel, secondPhone: site.tel2, whatsapp: `https://wa.me/${site.whatsapp}`, instagram: site.instagram, languages: ["Hindi", "English"] }, pujas: PUJAS.map((s) => ({ name: pages.en[s].service, nameHindi: pages.hi[s].service, url: abs("en", s), about: pages.en[s].lead, facts: Object.fromEntries(pages.en[s].facts.split(" ;; ").map((x) => x.split(" | "))) })), pricing: "Not published. Ask on WhatsApp or by phone.", freeTools: ["mangal-dosh-calculator", "kaal-sarp-dosh-calculator"].map((s) => ({ name: pages.en[s].h1, url: abs("en", s), about: pages.en[s].desc })), auspiciousDates: events().map((e) => ({ date: e.d, occasion: e.name.en, for: e.k === "m" ? "Mangal Dosh" : "Kaal Sarp Dosh" })), questions: slugs.flatMap((s) => (s === "index" ? home.en.faq.map(([q, a]) => [q, inline(a, "en")]) : render(pages.en[s]).faq).map(([q, a]) => ({ question: q, answer: a.replace(/<[^>]+>/g, ""), source: abs("en", s) }))) }, null, 1));
+  for (const l of LANGS) for (const s of slugs) write(text.file(l, s), text.one(l, s));
+  write("llms.txt", text.llms);
+  write("llms-full.txt", text.full("en"));
+  write("llms-full-hi.txt", text.full("hi"));
+  write("ai.json", JSON.stringify({ name: ui.en.siteName, url: site.url + "/", updated: Object.values(UPDATED).map((x) => x.date).sort().pop(), summary: home.en.desc, summaryHindi: home.hi.desc, pandit: { name: site.name.en, nameHindi: site.name.hi, place: "Mangalnath Temple, Ujjain, Madhya Pradesh, India", phone: site.tel, secondPhone: site.tel2, whatsapp: `https://wa.me/${site.whatsapp}`, instagram: site.instagram, languages: ["Hindi", "English"] }, pujas: PUJAS.map((s) => ({ name: pages.en[s].service, nameHindi: pages.hi[s].service, url: abs("en", s), about: pages.en[s].lead, facts: Object.fromEntries(pages.en[s].facts.split(" ;; ").map((x) => x.split(" | "))) })), pricing: "Not published. Ask on WhatsApp or by phone.", freeTools: ["mangal-dosh-calculator", "kaal-sarp-dosh-calculator"].map((s) => ({ name: pages.en[s].h1, url: abs("en", s), about: pages.en[s].desc })), auspiciousDates: events().map((e) => ({ date: e.d, occasion: e.name.en, for: e.k === "m" ? "Mangal Dosh" : "Kaal Sarp Dosh" })), questions: LANGS.toReversed().flatMap((l) => slugs.flatMap((s) => (s === "index" ? home[l].faq.map(([q, a]) => [q, inline(a, l)]) : render(pages[l][s]).faq).map(([q, a]) => ({ language: l, question: q, answer: a.replace(/<[^>]+>/g, ""), source: abs(l, s) })))) }, null, 1));
 }
+const log = JSON.stringify(Object.fromEntries(Object.entries(UPDATED).sort()), null, 1) + "\n";
+if (!fs.existsSync("content/updated.json") || read("content/updated.json") !== log) fs.writeFileSync("content/updated.json", log);
 console.log(`${OUT}/: ${slugs.length * 2} pages`);

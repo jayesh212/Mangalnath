@@ -18,6 +18,13 @@ Plain HTML, CSS and JavaScript, built by one Node script with no dependencies. H
 - `node build.mjs` writes `dist/`. `node build.mjs --preview` writes `preview/` with relative links.
 - `node test/check.mjs` checks links, titles, structured data, that no price appears, and the kundli maths.
 
+## Search engines and AI assistants
+- `machine.mjs` writes a Markdown copy of every page (`/mangal-dosh.md`), `llms.txt`, `llms-full.txt` and `llms-full-hi.txt`. `build.mjs`
+  writes `ai.json`, the sitemap with pictures and the structured data. All of it comes from the content files, so edit only those.
+- `content/updated.json` holds the day each page's text last changed. The build keeps it; commit it with your edit.
+- Each page has its own share picture in `assets/og/`. After changing a heading or main picture run `node scripts/images.cjs`.
+- `assets/app.js` also offers the kundli check as a WebMCP tool, for browsers with a built-in assistant.
+
 ## Hosting
 GitHub Pages in `jayesh212/mangalnath`. Pushing to `claude/project-thread-kxta73` builds and checks the site, then publishes
 the result to the `mangalkalsarpdosh` branch. Never edit that branch by hand, each publish replaces it.

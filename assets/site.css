@@ -527,3 +527,4 @@ td:first-child { font-weight: 500; }
 
 .photo { margin: 24px 0; max-width: 340px; }
 .photo figcaption { margin-top: 8px; font-size: .95rem; color: var(--ink-soft); }
+.side-check { display: block; margin-top: 16px; text-align: center; }

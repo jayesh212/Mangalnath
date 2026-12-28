@@ -24,6 +24,16 @@ for (const f of files) {
   if (/undefined|\{\{|\*\*|NaN/.test(h)) fail(`${f}: leftover template text`);
   if (/₹|Rs\.? ?\d/.test(h)) fail(`${f}: shows a price`);
 }
+// plain copies for AI assistants
+for (const f of files.filter((f) => f !== "404.html")) {
+  const m = f.replace(".html", ".md");
+  if (!fs.existsSync(path.join("dist", m))) { fail(`${m} is missing`); continue; }
+  const t = fs.readFileSync(path.join("dist", m), "utf8");
+  if (/undefined|\{\{|\[object|NaN|₹/.test(t)) fail(`${m}: leftover template text`);
+  for (const [, u] of t.matchAll(/\]\(https:\/\/mangalkalsarpdosh\.com([^)#]*)/g)) if (!exists(u)) fail(`${m}: broken link ${u}`);
+}
+for (const f of ["llms.txt", "sitemap.xml"]) for (const [, u] of fs.readFileSync(`dist/${f}`, "utf8").matchAll(/(?:\]\(|image:loc>)https:\/\/mangalkalsarpdosh\.com([^)<]*)/g)) if (!exists(u)) fail(`${f}: ${u}`);
+for (const [, u] of files.map((f) => fs.readFileSync(path.join("dist", f), "utf8")).join("").matchAll(/https:\/\/mangalkalsarpdosh\.com(\/assets\/[^"]+)/g)) if (!exists(u)) fail(`missing picture ${u}`);
 for (const [, u] of fs.readFileSync("dist/sitemap.xml", "utf8").matchAll(/<loc>https:\/\/[^/]+(.*?)<\/loc>/g)) if (!exists(u)) fail(`sitemap: ${u}`);
 
 // kundli maths, against positions from Swiss Ephemeris (Lahiri, mean node)

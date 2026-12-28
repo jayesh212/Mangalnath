@@ -49,6 +49,13 @@
     input.addEventListener("blur", () => { if (!input.city && hits.length && !list.hidden) { const q = input.value.trim().toLowerCase(); const c = hits.find((h) => h.k === q || h.hi === q); if (c) pick(c); } close(); });
   }
 
+  /* a typed name that was never picked from the list: "Indore" or "Indore, Madhya Pradesh" */
+  async function findCity(text) {
+    const [name, state] = text.toLowerCase().split(",").map((x) => x.trim());
+    const same = (await loadCities()).filter((c) => c.k === name || c.hi === name);
+    return (state && same.find((c) => c.st.toLowerCase() === state)) || (state ? null : same[0]) || (same.length === 1 ? same[0] : null);
+  }
+
   /* wording of the result */
   function mangalText(m, known) {
     const f = m.from, src = known ? f.lagna : f.moon;
@@ -87,6 +94,7 @@
       const unknown = el.unknown.checked;
       let h = +el.hh.value, mi = +el.mm.value;
       if (!unknown && (!(h >= 1 && h <= 12) || el.mm.value === "" || !(mi >= 0 && mi < 60))) return fail(T("जन्म समय भरें, या \"समय पता नहीं\" चुनें।", "Enter the birth time, or tick \"I don't know the time\"."), el.hh);
+      if (!el.place.city && el.place.value.trim()) el.place.city = await findCity(el.place.value).catch(() => null);
       if (!el.place.city) return fail(T("जन्म स्थान सूची में से चुनें।", "Choose the birth place from the list."), el.place);
       const btn = $("button[type=submit]", form); btn.disabled = true;
       try { await loadEngine(); } catch { btn.disabled = false; return fail(T("पंचांग लोड नहीं हुआ। इंटरनेट देखकर दोबारा दबाएँ।", "The ephemeris didn't load. Check your connection and press again.")); }
@@ -152,4 +160,25 @@
   const n = new Date(), today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
   document.querySelectorAll("tr[data-date]").forEach((r) => { if (r.dataset.date < today) r.classList.add("gone"); });
   document.querySelectorAll("[data-upcoming]").forEach((l) => { const li = [...l.children]; let k = 0; li.forEach((x) => { x.hidden = x.dataset.date < today || ++k > +l.dataset.upcoming; }); });
+
+  /* browsers with a built-in AI assistant can run the check for their user (WebMCP); nothing is sent to us */
+  document.modelContext?.registerTool?.({
+    name: "check_mangal_and_kaal_sarp_dosh",
+    description: "Works out from a person's birth details whether their Vedic birth chart (kundli) has Mangal Dosh (Manglik) or Kaal Sarp Dosh. Uses Lahiri ayanamsa and whole-sign houses, and runs in this browser.",
+    inputSchema: { type: "object", required: ["birth_date", "birth_place"], properties: {
+      birth_date: { type: "string", description: "Date of birth as YYYY-MM-DD, 1946 or later" },
+      birth_time: { type: "string", description: "Local birth time, 24-hour HH:MM. Leave out if unknown; the result is then an estimate from the Moon." },
+      birth_place: { type: "string", description: "Town of birth in English, for example Indore or Indore, Madhya Pradesh" } } },
+    annotations: { readOnlyHint: true },
+    execute: async ({ birth_date, birth_time, birth_place }) => {
+      const [y, mo, d] = String(birth_date).split("-").map(Number), t = birth_time ? String(birth_time).split(":").map(Number) : null, real = new Date(y, mo - 1, d);
+      if (!(y >= 1946) || real.getMonth() !== mo - 1 || real.getDate() !== d || real > new Date()) return "birth_date must be a real past date from 1946 onwards, as YYYY-MM-DD.";
+      if (t && !(t[0] >= 0 && t[0] < 24 && t[1] >= 0 && t[1] < 60)) return "birth_time must be HH:MM in 24-hour time, or left out.";
+      const [c] = await Promise.all([findCity(String(birth_place)), loadEngine()]);
+      if (!c) return "Place not found. Try the nearest larger town, in English.";
+      const r = Dosh.check(Astronomy, { year: y, month: mo, day: d, hour: t ? t[0] : null, minute: t ? t[1] : 0, lat: c.lat, lon: c.lon, tz: c.tz });
+      const M = mangalText(r.mangal, r.timeKnown), K = kaalText(r.kaalSarp);
+      return `Place used: ${c.n}, ${c.st}. ${M.h}. ${M.p} ${K.h}. ${K.p}${t ? "" : T(" जन्म समय के बिना यह अनुमान है।", " Without a birth time this is an estimate.")} ${T("पूरी कुंडली की सलाह के लिए", "For a reading of the full chart")}: https://wa.me/${S.phone}`;
+    },
+  })?.catch?.(() => {});
 })();
