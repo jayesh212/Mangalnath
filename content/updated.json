@@ -1,63 +1,91 @@
 {
  "en/about": {
-  "date": "2026-12-28",
-  "hash": "6647cf3e0a"
+  "date": "2027-01-02",
+  "hash": "d4d219b829"
+ },
+ "en/after-kaal-sarp-puja": {
+  "date": "2027-01-02",
+  "hash": "c51d256a73"
  },
  "en/angarak-dosh-puja": {
   "date": "2026-12-28",
   "hash": "12ec0fa73f"
  },
+ "en/anshik-manglik": {
+  "date": "2027-01-02",
+  "hash": "4f83676a04"
+ },
  "en/contact": {
   "date": "2026-12-28",
   "hash": "4803851e5d"
  },
+ "en/grahan-dosh": {
+  "date": "2027-01-02",
+  "hash": "359677100c"
+ },
+ "en/guru-chandal-dosh": {
+  "date": "2027-01-02",
+  "hash": "c142112d5a"
+ },
  "en/index": {
-  "date": "2026-12-28",
-  "hash": "c578a34ee6"
+  "date": "2027-01-02",
+  "hash": "559fd4f7bc"
  },
  "en/kaal-sarp-dosh": {
-  "date": "2026-12-28",
-  "hash": "b1d3ece46a"
+  "date": "2027-01-02",
+  "hash": "74a4986121"
  },
  "en/kaal-sarp-dosh-calculator": {
   "date": "2026-12-28",
   "hash": "8050592003"
  },
  "en/kaal-sarp-dosh-puja-ujjain": {
-  "date": "2026-12-28",
-  "hash": "a7ca29c33b"
+  "date": "2027-01-02",
+  "hash": "a80c62a3ad"
+ },
+ "en/kaal-sarp-dosh-remedies": {
+  "date": "2027-01-02",
+  "hash": "76007f2287"
  },
  "en/kaal-sarp-dosh-types": {
   "date": "2026-12-28",
   "hash": "cf31743f7d"
  },
  "en/kumbh-ark-vivah": {
-  "date": "2026-12-28",
-  "hash": "55423fc28d"
+  "date": "2027-01-02",
+  "hash": "1c465c11f7"
  },
  "en/mangal-bhat-puja-ujjain": {
-  "date": "2026-12-28",
-  "hash": "50eca0f3f2"
+  "date": "2027-01-02",
+  "hash": "b151f49c5e"
  },
  "en/mangal-dosh": {
-  "date": "2026-12-28",
-  "hash": "9b2fc1ea9d"
+  "date": "2027-01-02",
+  "hash": "c0cc95f4cf"
  },
  "en/mangal-dosh-calculator": {
   "date": "2026-12-28",
   "hash": "124b08d4ee"
  },
  "en/mangal-dosh-puja-ujjain": {
-  "date": "2026-12-28",
-  "hash": "f1ce6395ed"
+  "date": "2027-01-02",
+  "hash": "3d5318de4f"
+ },
+ "en/mangal-mantra": {
+  "date": "2027-01-02",
+  "hash": "d4d5691829"
  },
  "en/mangalnath-mandir-ujjain": {
-  "date": "2026-12-28",
-  "hash": "afba9b2e3e"
+  "date": "2027-01-02",
+  "hash": "4add338367"
  },
  "en/manglik-vivah": {
-  "date": "2026-12-28",
-  "hash": "607b963826"
+  "date": "2027-01-02",
+  "hash": "d59271cebf"
+ },
+ "en/nag-panchami-ujjain": {
+  "date": "2027-01-02",
+  "hash": "3cfb92e5aa"
  },
  "en/privacy": {
   "date": "2026-12-28",
@@ -72,8 +100,8 @@
   "hash": "a0ec82c2ee"
  },
  "en/rahu-ketu-shanti-puja": {
-  "date": "2026-12-28",
-  "hash": "34e85146fa"
+  "date": "2027-01-02",
+  "hash": "82d8b7b7be"
  },
  "en/ujjain-or-trimbakeshwar": {
   "date": "2026-12-28",
@@ -88,64 +116,92 @@
   "hash": "d36f435964"
  },
  "hi/about": {
-  "date": "2026-12-28",
-  "hash": "baea8d582d"
+  "date": "2027-01-02",
+  "hash": "9f43b69e35"
+ },
+ "hi/after-kaal-sarp-puja": {
+  "date": "2027-01-02",
+  "hash": "4d958c34a0"
  },
  "hi/angarak-dosh-puja": {
   "date": "2026-12-28",
   "hash": "1c1f73d7b7"
  },
+ "hi/anshik-manglik": {
+  "date": "2027-01-02",
+  "hash": "9c1a04d0d3"
+ },
  "hi/contact": {
   "date": "2026-12-28",
   "hash": "cda22da593"
  },
+ "hi/grahan-dosh": {
+  "date": "2027-01-02",
+  "hash": "475777f9d3"
+ },
+ "hi/guru-chandal-dosh": {
+  "date": "2027-01-02",
+  "hash": "26c0022cba"
+ },
  "hi/index": {
-  "date": "2026-12-28",
-  "hash": "3c8e9ed5a0"
+  "date": "2027-01-02",
+  "hash": "1e20f1fd58"
  },
  "hi/kaal-sarp-dosh": {
-  "date": "2026-12-28",
-  "hash": "9528166918"
+  "date": "2027-01-02",
+  "hash": "22f0b6d202"
  },
  "hi/kaal-sarp-dosh-calculator": {
   "date": "2026-12-28",
   "hash": "c6a29d84ea"
  },
  "hi/kaal-sarp-dosh-puja-ujjain": {
-  "date": "2026-12-28",
-  "hash": "e409fe4a60"
+  "date": "2027-01-02",
+  "hash": "67859aad34"
+ },
+ "hi/kaal-sarp-dosh-remedies": {
+  "date": "2027-01-02",
+  "hash": "bca285e093"
  },
  "hi/kaal-sarp-dosh-types": {
   "date": "2026-12-28",
   "hash": "82393f69fe"
  },
  "hi/kumbh-ark-vivah": {
-  "date": "2026-12-28",
-  "hash": "be77f45bee"
+  "date": "2027-01-02",
+  "hash": "6c529c6527"
  },
  "hi/mangal-bhat-puja-ujjain": {
-  "date": "2026-12-28",
-  "hash": "4f847b8b5c"
+  "date": "2027-01-02",
+  "hash": "9a2efbb5ea"
  },
  "hi/mangal-dosh": {
-  "date": "2026-12-28",
-  "hash": "0dc3186923"
+  "date": "2027-01-02",
+  "hash": "8d83667eea"
  },
  "hi/mangal-dosh-calculator": {
   "date": "2026-12-28",
   "hash": "d4a17ec3bd"
  },
  "hi/mangal-dosh-puja-ujjain": {
-  "date": "2026-12-28",
-  "hash": "408214f12b"
+  "date": "2027-01-02",
+  "hash": "50ad5de112"
+ },
+ "hi/mangal-mantra": {
+  "date": "2027-01-02",
+  "hash": "acf5bdc12b"
  },
  "hi/mangalnath-mandir-ujjain": {
-  "date": "2026-12-28",
-  "hash": "cdfc399eaa"
+  "date": "2027-01-02",
+  "hash": "be03e7c101"
  },
  "hi/manglik-vivah": {
-  "date": "2026-12-28",
-  "hash": "3daf014628"
+  "date": "2027-01-02",
+  "hash": "3c34d3ff34"
+ },
+ "hi/nag-panchami-ujjain": {
+  "date": "2027-01-02",
+  "hash": "c682d5b0ce"
  },
  "hi/privacy": {
   "date": "2026-12-28",
@@ -160,8 +216,8 @@
   "hash": "cae8a69665"
  },
  "hi/rahu-ketu-shanti-puja": {
-  "date": "2026-12-28",
-  "hash": "4c291563ec"
+  "date": "2027-01-02",
+  "hash": "da897d5bac"
  },
  "hi/ujjain-or-trimbakeshwar": {
   "date": "2026-12-28",

@@ -500,7 +500,7 @@ td:first-child { font-weight: 500; }
   .dosh:nth-of-type(even) .dosh-art { order: -1; }
   .leaves { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .dozen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .foot-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+  .foot-grid { grid-template-columns: 1.3fr repeat(4, 1fr); }
   .puja-hero-in { grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; }
   .puja-side { order: 0; max-height: calc(100vh - 116px); overflow: auto; }
   .puja-side .side-cta, .puja-side .toc { display: block; }

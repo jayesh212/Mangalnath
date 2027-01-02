@@ -77,3 +77,12 @@ The count is then made from the Moon. That gives an indication and not a full an
 
 ### Does Mangal Dosh break marriages?
 No single placement can tell you that. Many manglik people are happily married. [Read more about manglik marriage](manglik-vivah).
+
+### For how many years does Mangal Dosh last?
+A placement in the birth chart is for life. Its effect is believed to be stronger in the seven-year Mars mahadasha and its antardashas. The age of 28 is a popular belief.
+
+### What is partial Mangal Dosh?
+When the dosh forms only from the Moon or Venus, or has been reduced by cancellation. [Read about partial manglik](anshik-manglik).
+
+### Which mantra should I chant for Mangal Dosh?
+Om kraam kreem kraum sah Bhaumaya namah. [The count and method are here](mangal-mantra).

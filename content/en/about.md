@@ -27,4 +27,8 @@ Panditji shares videos of pujas and jyotish on [Instagram at @vedic_astro_om_bha
 
 This site is about Mangal Dosh and Kaal Sarp Dosh. For Navgraha Shanti, Rudrabhishek, Pitra Dosh and other pujas, ask Panditji on WhatsApp.
 
+## How his name is spelled
+
+You may see Panditji's name written as "Om Bharadwaj", "Om Bhardwaj" or "ओम भारद्वाज". To be sure you have the right person, match the phone numbers: 99811 59011 and 96697 59011. Other pandits in Ujjain have similar names.
+
 {{cta}}

@@ -101,6 +101,23 @@ Panditji arranges everything. The main items are:
 
 The dakshina depends on the count of jaap, the number of pandits and the day. Days such as Nag Panchami need different preparation. Send your details on WhatsApp and Panditji will tell you the full amount and what it includes before you travel.
 
+## Where in Ujjain is Kaal Sarp puja done
+
+There is no single fixed temple for this puja in Ujjain. By tradition it is done on the ghats of the Shipra and at nearby tirths:
+
+- **Ram Ghat and the ghats beside it:** in the heart of the city, close to Mahakal
+- **Siddhavat:** on the Shipra, also known for rites for ancestors
+- **The Mangalnath area:** convenient if you want a Mangal Dosh puja on the same trip
+
+Nagchandreshwar, in the Mahakal temple complex, is open for darshan on [Nag Panchami](nag-panchami-ujjain). Panditji tells you the place of your puja when he fixes the date. Whoever you book with, always ask the name of the place first.
+
+## How to book the puja
+
+1. **Send your birth details** and have the Kaal Sarp confirmed.
+2. **Ask the place, time and dakshina** together.
+3. **Fix the date,** then book your train and hotel.
+4. **A day before,** confirm your arrival time again.
+
 {{cta}}
 
 ## FAQ
@@ -125,3 +142,9 @@ Yes. The person named in the sankalp sits for the puja and the family can be pre
 
 ### Can Mangal Dosh Puja be done on the same day?
 Often both fit in one trip. Together they take longer, so tell Panditji in advance.
+
+### Which day is best for Kaal Sarp puja?
+Nag Panchami, Amavasya and Shivratri are considered the best. Mondays, Saturdays or a day found from your kundli are also used.
+
+### For how many days do the rules apply after the puja?
+Stay satvik at least on the day itself. Many families keep a mantra and a Monday routine for 40 days. [Read all the rules here](after-kaal-sarp-puja).

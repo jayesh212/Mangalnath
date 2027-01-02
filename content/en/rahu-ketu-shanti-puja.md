@@ -19,8 +19,8 @@ They are not planets you can see. They are the two points where the Moon's path 
 ## When this puja is done
 
 - The 18-year Rahu or 7-year Ketu mahadasha is beginning
-- Rahu or Ketu sits with the Moon, known as Grahan Yog
-- Rahu sits with Jupiter, known as Guru Chandal Yog
+- Rahu or Ketu sits with the Moon, known as [Grahan Yog](grahan-dosh)
+- Rahu sits with Jupiter, known as [Guru Chandal Yog](guru-chandal-dosh)
 - Rahu or Ketu is passing over your birth sign
 - The Kaal Sarp is only partial and Panditji feels this is enough
 

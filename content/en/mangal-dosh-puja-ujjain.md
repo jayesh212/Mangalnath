@@ -92,6 +92,24 @@ Panditji arranges everything. The main items are:
 
 The dakshina depends on whether it is Bhat Puja alone or includes jaap and havan, how many pandits sit and which day you choose. Send your details on WhatsApp and Panditji will tell you the full amount before you travel.
 
+## What people pray for in this puja
+
+By tradition, Mangal shanti is done with these prayers:
+
+- That delays in marriage end and the marriage is a happy one
+- That anger and quarrels at home grow less
+- Relief in matters of land, a house or debt
+- That a Mars dasha passes peacefully
+
+These are matters of faith and not a promise of results. The puja gives people courage, and your own effort matters just as much.
+
+## How to book the puja
+
+1. **Send your kundli:** write your date, time and place of birth on WhatsApp.
+2. **Get advice:** Panditji tells you whether Bhat Puja is enough or jaap and havan are needed too.
+3. **Fix the day:** a Tuesday or another muhurat.
+4. **Arrive on time:** Mangalnath Temple is about 5 km from Mahakaleshwar. [Route and places to stay](ujjain-puja-yatra)
+
 {{cta}}
 
 ## FAQ
@@ -116,3 +134,9 @@ Panditji explains a few simple rules at the end, such as a Tuesday fast, a mantr
 
 ### How early should I book?
 For ordinary days, two to four days ahead is fine. For Tuesdays, Bhaumvati Amavasya and Angarki Chaturthi, please talk earlier.
+
+### Where is Mangal Dosh Puja done?
+The best-known place is Mangalnath Temple in Ujjain, honoured as the birthplace of Mars. Angareshwar Mahadev in Ujjain and the Mangal Grah temple at Amalner in Maharashtra are also known for it.
+
+### Can Mangal Dosh Puja be done after marriage?
+Yes. Husband and wife can sit for it together. Many people learn of the dosh only after the wedding.

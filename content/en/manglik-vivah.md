@@ -54,3 +54,12 @@ Don't panic. Have both charts read. If it is needed, the couple can sit together
 
 ### Should we check Mangal Dosh in a love marriage?
 That is for you and your families to decide. If you do check, let the aim be to find the right remedy and not to break the match.
+
+### Can a partial manglik marry a non-manglik?
+Yes, it is usually treated as mild. [Read what partial manglik means and the remedies](anshik-manglik).
+
+### Is a manglik girl or boy unlucky?
+No. It is the position of a planet and not a stamp on anyone's nature or fate. Mars is also the planet of courage and hard work.
+
+### Why are mangliks married to a tree?
+It is a symbolic rite: an ark plant for a groom, and a kumbh, or in some places a banana or peepal tree, for a bride. [Everything about Kumbh and Ark Vivah](kumbh-ark-vivah).

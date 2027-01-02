@@ -79,3 +79,9 @@ Yes. They are worked out separately, so one chart can have both. Panditji will t
 
 ### My child has Kaal Sarp Dosh. Is a puja urgent?
 There is no need to rush. Have the chart confirmed first. Parents can take the sankalp in the child's name.
+
+### What should I avoid if I have Kaal Sarp Dosh?
+Don't wear a Rahu or Ketu stone without showing your kundli, don't harm snakes and don't buy a puja out of fear. [Read the home remedies and cautions](kaal-sarp-dosh-remedies).
+
+### Does Kaal Sarp Dosh have benefits too?
+Many astrologers believe it gives focus, capacity for hard work and the courage to take risks.

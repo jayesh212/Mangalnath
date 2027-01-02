@@ -63,3 +63,9 @@ In most kundlis, no. Panditji tells you after reading both charts.
 
 ### How long before the wedding should it be done?
 Before the wedding ceremonies begin. The date depends on a muhurat, so talk to Panditji as soon as the match is fixed.
+
+### Does a groom do Kumbh Vivah or Ark Vivah?
+By tradition a groom does Ark Vivah and a bride does Kumbh Vivah. In some regions a kumbh is used for the groom too. Follow your own pandit's tradition.
+
+### How long does it take and who sits for it?
+About 2 to 3 hours. The bride or groom sits, with parents if possible. The future spouse doesn't need to be there.

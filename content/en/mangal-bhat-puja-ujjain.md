@@ -63,6 +63,15 @@ Panditji arranges all of it. For your information, the puja usually uses:
 
 [Read about the full Mangal Dosh Nivaran Puja](mangal-dosh-puja-ujjain)
 
+## Benefits of Bhat Puja, as tradition sees them
+
+- It calms the fierce side of Mars, so people pray for less anger and haste
+- It settles doubts in the mind before a wedding
+- Mars is the son of the earth, so people pray to him for land and a home
+- Food is offered in this puja, so it is also seen as thanks for food and plenty
+
+None of this comes with a guarantee. Be careful of anyone who promises one.
+
 {{cta}}
 
 ## FAQ
@@ -81,3 +90,6 @@ Yes. Husband and wife can sit for it together.
 
 ### What time should I reach?
 Pujas usually run from morning to early afternoon. Panditji gives you your time in advance.
+
+### Why is Mangalnath known for Bhat Puja?
+Mangal is worshipped here as a Shivling, and dressing it in rice is an old custom of this temple. [Read more about the temple](mangalnath-mandir-ujjain).

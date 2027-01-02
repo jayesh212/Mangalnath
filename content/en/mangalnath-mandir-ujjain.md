@@ -46,6 +46,20 @@ The temple opens early in the morning and stays open into the evening. Bhat Puja
 
 [See the full travel plan](ujjain-puja-yatra)
 
+## Why Mangalnath is called the centre of the earth
+
+You may have heard that Mangalnath is the middle or navel of the earth. This comes from Ujjain's old astronomical tradition, in which the zero meridian was counted from here. The Tropic of Cancer also passes nearby, so the place was seen as where the two lines meet. It is a matter of faith and old reckoning, not modern geography.
+
+## How to reach Mangalnath
+
+| From | Distance, roughly | By |
+|---|---|---|
+| Mahakaleshwar Temple | 5 km | Auto or e-rickshaw |
+| Ujjain Junction | 6 km | Auto or taxi |
+| Indore airport | 60 to 65 km | Taxi |
+
+Agree on the fare before you set off. Leave early on a Tuesday.
+
 {{cta}}
 
 ## FAQ
@@ -58,3 +72,9 @@ Yes. Many people come with prayers about land, a home, courage or health.
 
 ### Are Mangalnath and Angareshwar the same temple?
 No. Angareshwar Mahadev is a separate temple in Ujjain, also linked with Mangal. Ask beforehand which temple your puja is fixed at.
+
+### What is Mangalnath Temple famous for?
+It is honoured as the birthplace of Mars. People come from across India for Mangal shanti and [Bhat Puja](mangal-bhat-puja-ujjain).
+
+### How far is Mangalnath from Mahakal temple?
+About 5 km. An auto takes 15 to 20 minutes on an ordinary day.
